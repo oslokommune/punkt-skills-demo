@@ -1,0 +1,89 @@
+/* Shared styles for the gallery itself (front page and the demo bar). Demos put their own
+   styles in a <style> block or a style.css next to index.njk. Tokens only, no hex values. */
+
+@view-transition {
+  navigation: auto;
+}
+
+/* Punkt's body rule sets the text colour but no background, so in dark mode the page showed
+   the browser's own canvas (#121212) instead of background-default, and axe assumed white. */
+html {
+  background-color: var(--pkt-color-background-default);
+}
+
+/* The demo bar sits above each demo's .pkt-layout. */
+.demo-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1.5rem;
+  row-gap: 0.25rem;
+  padding-block: 0.5rem;
+}
+
+.demo-bar__prompt {
+  flex: 1 1 20rem;
+  margin: 0;
+}
+
+.demo-bar__switch {
+  margin-inline-start: auto;
+}
+
+/* The front page's list of demo cards. */
+.demo-list {
+  list-style: none;
+  padding: 0;
+  margin-block: 0;
+}
+
+/* The front page's prompt quotes. */
+.demo-prompt {
+  border-inline-start: 4px solid var(--pkt-color-border-blue);
+  padding-inline-start: 1rem;
+  margin: 0;
+}
+
+.demo-code {
+  display: block;
+  overflow-x: auto;
+  padding: 1rem;
+  background-color: var(--pkt-color-background-card);
+}
+
+/* Sticky header inside .pkt-layout.
+   <pkt-header position="sticky"> puts position: sticky on its inner <header>, but that element
+   sits in two wrappers of exactly its own height (<pkt-header> → <pkt-header-service>), and
+   .pkt-layout's grid row is that height too. A sticky box can only move inside its containing
+   block, so it never sticks. Fix: make the <pkt-header> host the sticky box, and turn
+   .pkt-layout into a flex column (the containing block of a flex item is the whole container,
+   not a grid row). main { flex: 1 0 auto } keeps the footer at the bottom, like the grid's
+   "auto 1fr auto". Scoped with :has() so other layouts keep Punkt's grid. */
+.pkt-layout:has(> pkt-header[position="sticky"]) {
+  display: flex;
+  flex-direction: column;
+}
+
+.pkt-layout:has(> pkt-header[position="sticky"]) > main {
+  flex: 1 0 auto;
+}
+
+pkt-header[position="sticky"] {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* Keep anchor targets and focused elements clear of the sticky header. */
+html:has(pkt-header[position="sticky"]) {
+  scroll-padding-top: 7rem;
+}
+
+/* Punkt bug: full-width-on-mobile makes the inner button 100% wide below 36rem, but the
+   <pkt-button> host stays inline-block (only [full-width] gets display: block), so the
+   button never widens. Same breakpoint as Punkt's .pkt-btn--full-small. */
+@media screen and (max-width: 36rem) {
+  pkt-button[full-width-on-mobile] {
+    display: block;
+  }
+}

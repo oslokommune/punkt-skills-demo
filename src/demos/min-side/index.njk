@@ -1,0 +1,409 @@
+---
+title: Min side
+description: Innlogget oversikt der en innbygger ser søknadene, fakturaene og meldingene sine fra Oslo kommune, og hva hun må gjøre noe med.
+prompt: "Make a 'Min side' page for a logged-in resident, showing their applications, invoices and messages from Oslo kommune"
+pattern: Min side
+order: 5
+applications:
+  - id: soknad-parkering
+    title: Parkeringstillatelse for beboere
+    agency: Bymiljøetaten
+    caseNumber: 26/18342
+    sent: 02.12.2026
+    status: Venter på deg
+    skin: yellow
+    text: Vi trenger en kopi av vognkortet før vi kan behandle søknaden. Last det opp innen 08.01.2027.
+    upload: true
+  - id: soknad-terrasse
+    title: Byggesøknad for terrasse
+    agency: Plan- og bygningsetaten
+    caseNumber: 26/15520
+    sent: 20.10.2026
+    status: Under behandling
+    skin: blue-light
+    text: Vi behandler søknaden. Du får svar innen 12.01.2027.
+  - id: soknad-parsell
+    title: Parsell i Kampen parsellhage
+    agency: Bymiljøetaten
+    caseNumber: 26/07713
+    sent: 28.08.2026
+    status: På venteliste
+    skin: gray
+    text: Du er nummer 14 på ventelisten. Vi gir deg beskjed når en parsell blir ledig.
+closedApplications:
+  - title: Plass i Oslo kulturskole for Emma
+    caseNumber: 26/11204
+    decision: Innvilget
+    skin: green-light
+    date: 04.11.2026
+  - title: Fritak for eiendomsskatt
+    caseNumber: 26/03321
+    decision: Avslått
+    skin: red-light
+    date: 15.04.2026
+unpaidInvoices:
+  - id: faktura-eiendomsskatt
+    title: Eiendomsskatt og gebyrer, 4. termin 2026
+    sender: Eiendomsskattekontoret
+    amount: 4 312 kr
+    due: 23.12.2026
+    account: 6345 06 12345
+    kid: 2026 0418 3421 7
+    tag: Forfaller snart
+  - id: faktura-kulturskolen
+    title: Kulturskolen, vårsemesteret 2027
+    sender: Oslo kulturskole
+    amount: 2 100 kr
+    due: 20.01.2027
+    account: 1503 27 98451
+    kid: 1104 2026 7735 2
+paidInvoices:
+  - { year: "2026", title: "Gebyr for byggesøknad", paid: "27.10.2026", amount: "3 150 kr" }
+  - { year: "2026", title: "Eiendomsskatt og gebyrer, 3. termin", paid: "18.09.2026", amount: "4 312 kr" }
+  - { year: "2026", title: "Eiendomsskatt og gebyrer, 2. termin", paid: "17.06.2026", amount: "4 312 kr" }
+  - { year: "2026", title: "Eiendomsskatt og gebyrer, 1. termin", paid: "19.03.2026", amount: "4 312 kr" }
+  - { year: "2025", title: "Eiendomsskatt og gebyrer, 4. termin", paid: "18.12.2025", amount: "4 105 kr" }
+  - { year: "2025", title: "Eiendomsskatt og gebyrer, 3. termin", paid: "17.09.2025", amount: "4 105 kr" }
+  - { year: "2025", title: "Eiendomsskatt og gebyrer, 2. termin", paid: "18.06.2025", amount: "4 105 kr" }
+  - { year: "2025", title: "Eiendomsskatt og gebyrer, 1. termin", paid: "19.03.2025", amount: "4 105 kr" }
+messages:
+  - id: melding-vognkort
+    unread: true
+    date: 16.12.2026
+    from: Bymiljøetaten
+    subject: Vi trenger vognkortet ditt
+    body:
+      - Hei, Kari.
+      - Vi har fått søknaden din om parkeringstillatelse for beboere (saksnummer 26/18342). Før vi kan behandle den, trenger vi en kopi av vognkortet til bilen.
+      - Last opp vognkortet under Søknader på Min side innen 08.01.2027. Får vi det ikke innen fristen, kan vi ikke behandle søknaden.
+      - Hilsen Bymiljøetaten
+  - id: melding-faktura
+    unread: true
+    date: 10.12.2026
+    from: Eiendomsskattekontoret
+    subject: Fakturaen for 4. termin er klar
+    body:
+      - Hei, Kari.
+      - Fakturaen for eiendomsskatt og kommunale gebyrer for 4. termin 2026 er klar. Du skal betale 4 312 kr innen 23.12.2026.
+      - Kontonummer og KID finner du under Fakturaer på Min side.
+      - Hilsen Eiendomsskattekontoret
+  - id: melding-kulturskolen
+    unread: false
+    date: 04.11.2026
+    from: Oslo kulturskole
+    subject: Emma har fått plass i kulturskolen
+    body:
+      - Hei, Kari.
+      - Emma har fått plass på gitar fra januar 2027. Første time er 11.01.2027 kl. 16:00 på Tøyen skole.
+      - Semesteravgiften er 2 100 kr. Du får fakturaen på Min side.
+      - Hilsen Oslo kulturskole
+  - id: melding-byggesoknad
+    unread: false
+    date: 21.10.2026
+    from: Plan- og bygningsetaten
+    subject: Vi har fått byggesøknaden din
+    body:
+      - Hei, Kari.
+      - Vi har fått søknaden din om å bygge terrasse (saksnummer 26/15520). Det tar vanligvis 12 uker å behandle en slik søknad, så du får svar innen 12.01.2027.
+      - Hilsen Plan- og bygningsetaten
+  - id: melding-parsell
+    unread: false
+    date: 28.08.2026
+    from: Bymiljøetaten
+    subject: Du står på venteliste for parsell
+    body:
+      - Hei, Kari.
+      - Takk for søknaden om parsell i Kampen parsellhage. Alle parsellene er leid ut nå, så du står på ventelisten.
+      - Vi gir deg beskjed når en parsell blir ledig.
+      - Hilsen Bymiljøetaten
+---
+{%- set unreadCount = messages | selectattr("unread") | length -%}
+<div class="pkt-layout">
+  {#- user, userMenu and the log-out handler are set in script.js: they are objects. #}
+  <pkt-header id="site-header" service-name="Min side" service-link="/demos/min-side/"
+    log-out-button-placement="userMenu" has-log-out position="sticky" scroll-behavior="none"></pkt-header>
+
+  <main id="main-content">
+    <div id="logged-in">
+      <div class="pkt-container pt-size-40 pt-size-64--tablet-up pb-size-64 pb-size-96--tablet-up">
+        <h1 class="pkt-txt-36 pkt-txt-54--tablet-up mb-size-16">Min side</h1>
+        <p class="pkt-txt-20-light pkt-txt-24-light--tablet-up mb-size-48 mb-size-64--tablet-up">
+          Her ser du søknadene, fakturaene og meldingene dine fra Oslo kommune.
+        </p>
+
+        {#- Things that need the user first: one card per task, each a link to the item below. #}
+        <section class="mb-size-64 mb-size-80--tablet-up" aria-labelledby="todo-heading">
+          <h2 id="todo-heading" class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-24">Dette må du gjøre</h2>
+          <ul id="todo-list" class="pkt-grid plain-list" role="list">
+            <li class="pkt-cell pkt-cell--span12 pkt-cell--span6-tablet-up pkt-cell--span4-tablet-big-up" data-item data-todo="faktura">
+              <pkt-card heading="Betal eiendomsskatten" clickCardLink="#faktura-eiendomsskatt"
+                tags="{{ [{ text: 'Frist 23.12.2026', skin: 'yellow' }] | dump }}">
+                <p class="pkt-txt-16-light">4 312 kr for eiendomsskatt og gebyrer, 4. termin 2026.</p>
+              </pkt-card>
+            </li>
+            <li class="pkt-cell pkt-cell--span12 pkt-cell--span6-tablet-up pkt-cell--span4-tablet-big-up" data-item data-todo="vognkort">
+              <pkt-card heading="Last opp vognkortet" clickCardLink="#soknad-parkering"
+                tags="{{ [{ text: 'Frist 08.01.2027', skin: 'yellow' }] | dump }}">
+                <p class="pkt-txt-16-light">Vi trenger det for å behandle søknaden din om parkeringstillatelse for beboere.</p>
+              </pkt-card>
+            </li>
+            <li class="pkt-cell pkt-cell--span12 pkt-cell--span6-tablet-up pkt-cell--span4-tablet-big-up" data-item data-todo="meldinger">
+              <pkt-card id="todo-messages" heading="Les nye meldinger" clickCardLink="#meldinger"
+                tags="{{ [{ text: unreadCount + ' uleste', skin: 'blue' }] | dump }}">
+                <p id="todo-messages-text" class="pkt-txt-16-light">Den nyeste er «{{ messages[0].subject }}» fra {{ messages[0].from }}.</p>
+              </pkt-card>
+            </li>
+          </ul>
+          <div id="todo-empty" class="pkt-color-bg-background-subtle p-size-24 p-size-32--tablet-up text-width" hidden>
+            <p class="pkt-txt-18-medium mb-size-8">Du har ingenting du må gjøre nå</p>
+            <p class="pkt-txt-16-light">Vi sender deg e-post og SMS når noe trenger svar fra deg.</p>
+          </div>
+        </section>
+
+        <section aria-labelledby="overview-heading">
+          <h2 id="overview-heading" class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-24">Søknader, fakturaer og meldinger</h2>
+
+          <pkt-tabs id="tabs" toggle-panels aria-labelledby="overview-heading" class="mb-size-32 mb-size-40--tablet-up">
+            <pkt-tab-item index="0" controls="soknader" active>Søknader</pkt-tab-item>
+            <pkt-tab-item index="1" controls="fakturaer" tag="{{ unpaidInvoices.length }} ubetalte" tag-skin="gray">Fakturaer</pkt-tab-item>
+            <pkt-tab-item index="2" controls="meldinger" tag="{{ unreadCount }} uleste" tag-skin="gray">Meldinger</pkt-tab-item>
+          </pkt-tabs>
+
+          {#- ---------------------------------------------------------------- Søknader #}
+          <div id="soknader">
+            <div id="upload-success" class="mb-size-32" tabindex="-1" hidden>
+              <pkt-alert skin="success" title="Vi har fått vognkortet" closeAlert>
+                <p>Vi behandler søknaden din om parkeringstillatelse for beboere, og du får svar innen 05.02.2027.</p>
+              </pkt-alert>
+            </div>
+
+            <div id="applications-empty" class="pkt-color-bg-background-subtle p-size-24 p-size-32--tablet-up text-width" hidden>
+              <p class="pkt-txt-18-medium mb-size-8">Du har ingen søknader ennå</p>
+              <p class="pkt-txt-16-light mb-size-16">Når du søker om noe hos Oslo kommune, ser du søknaden og hvor langt den har kommet her.</p>
+              <pkt-link href="https://www.oslo.kommune.no/" iconName="arrow-link" iconPosition="right">Se hva du kan søke om (oslo.kommune.no)</pkt-link>
+            </div>
+
+            <div id="applications-open" data-group>
+              <h3 class="pkt-txt-22 pkt-txt-30--tablet-up mb-size-24">Pågående søknader</h3>
+              <ul class="pkt-grid plain-list mb-size-48 mb-size-64--tablet-up" role="list">
+                {%- for app in applications %}
+                <li id="{{ app.id }}" class="pkt-cell pkt-cell--span12 pkt-cell--span6-tablet-up pkt-cell--span4-tablet-big-up focus-target" tabindex="-1" data-item>
+                  <pkt-card skin="outlined" heading="{{ app.title }}" subheading="{{ app.agency }}" headingLevel="4"
+                    tags="{{ [{ text: app.status, skin: app.skin }] | dump }}">
+                    <dl class="facts mb-size-16">
+                      <dt class="pkt-txt-16-medium">Saksnummer</dt>
+                      <dd class="pkt-txt-16-light">{{ app.caseNumber }}</dd>
+                      <dt class="pkt-txt-16-medium">Sendt inn</dt>
+                      <dd class="pkt-txt-16-light">{{ app.sent }}</dd>
+                    </dl>
+                    <p class="pkt-txt-16-light" data-status-text>{{ app.text }}</p>
+                    {%- if app.upload %}
+                    <pkt-button id="upload-open" class="mt-size-24" full-width-on-mobile>Last opp vognkortet</pkt-button>
+                    {%- endif %}
+                  </pkt-card>
+                </li>
+                {%- endfor %}
+              </ul>
+            </div>
+
+            <div id="applications-closed" data-group>
+              <h3 id="closed-heading" class="pkt-txt-22 pkt-txt-30--tablet-up mb-size-24">Avsluttede søknader</h3>
+              <table class="pkt-table pkt-table--basic pkt-table--responsive" role="table" aria-labelledby="closed-heading">
+                <thead>
+                  <tr role="row">
+                    <th scope="col">Søknad</th>
+                    <th scope="col">Saksnummer</th>
+                    <th scope="col">Vedtak</th>
+                    <th scope="col">Vedtaksdato</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {%- for app in closedApplications %}
+                  <tr role="row" data-item>
+                    <td data-label="Søknad">{{ app.title }}</td>
+                    <td data-label="Saksnummer">{{ app.caseNumber }}</td>
+                    <td data-label="Vedtak"><span class="pkt-table__cell-wrapper"><pkt-tag skin="{{ app.skin }}" size="small">{{ app.decision }}</pkt-tag></span></td>
+                    <td data-label="Vedtaksdato">{{ app.date }}</td>
+                  </tr>
+                  {%- endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {#- ---------------------------------------------------------------- Fakturaer #}
+          <div id="fakturaer" hidden>
+            <div id="invoices-empty" class="pkt-color-bg-background-subtle p-size-24 p-size-32--tablet-up text-width" hidden>
+              <p class="pkt-txt-18-medium mb-size-8">Du har ingen fakturaer fra oss</p>
+              <p class="pkt-txt-16-light">Når du får en faktura fra Oslo kommune, ser du den her. Vi varsler deg på e-post og SMS.</p>
+            </div>
+
+            <div id="invoices-unpaid">
+            <h3 class="pkt-txt-22 pkt-txt-30--tablet-up mb-size-24">Ubetalte fakturaer</h3>
+            <ul id="unpaid-list" class="pkt-grid plain-list mb-size-24" role="list">
+              {%- for inv in unpaidInvoices %}
+              <li id="{{ inv.id }}" class="pkt-cell pkt-cell--span12 pkt-cell--span6-tablet-up focus-target" tabindex="-1" data-item>
+                <pkt-card skin="outlined" heading="{{ inv.title }}" subheading="{{ inv.sender }}" headingLevel="4"
+                  tags="{{ ([{ text: inv.tag, skin: 'yellow' }] if inv.tag else []) | dump }}">
+                  <dl class="facts">
+                    <dt class="pkt-txt-16-medium">Beløp</dt>
+                    <dd class="pkt-txt-16-light pkt-txt-nowrap">{{ inv.amount }}</dd>
+                    <dt class="pkt-txt-16-medium">Forfallsdato</dt>
+                    <dd class="pkt-txt-16-light">{{ inv.due }}</dd>
+                    <dt class="pkt-txt-16-medium">Kontonummer</dt>
+                    <dd class="pkt-txt-16-light pkt-txt-nowrap">{{ inv.account }}</dd>
+                    <dt class="pkt-txt-16-medium">KID</dt>
+                    <dd class="pkt-txt-16-light pkt-txt-nowrap">{{ inv.kid }}</dd>
+                  </dl>
+                </pkt-card>
+              </li>
+              {%- endfor %}
+            </ul>
+            <p id="unpaid-empty" class="pkt-txt-16-light mb-size-24" hidden>Du har ingen ubetalte fakturaer.</p>
+            <p id="unpaid-help" class="pkt-txt-16-light mb-size-48 mb-size-64--tablet-up text-width">
+              Betal i nettbanken med kontonummer og KID. Det kan ta tre virkedager før betalingen vises her.
+              Vil du slippe å betale manuelt, kan du opprette AvtaleGiro i nettbanken.
+            </p>
+            </div>
+
+            <div id="invoices-paid">
+            <h3 id="paid-heading" class="pkt-txt-22 pkt-txt-30--tablet-up mb-size-24" tabindex="-1">Betalte fakturaer</h3>
+
+            <div id="paid-error" class="mb-size-24 text-width" hidden>
+              <pkt-alert skin="error" title="Vi får ikke hentet betalte fakturaer">
+                <p class="mb-size-16">Beklager, det er et problem hos oss. Prøv igjen om noen minutter. Ubetalte fakturaer ser du som vanlig over.</p>
+                <pkt-button id="paid-retry" skin="secondary">Prøv igjen</pkt-button>
+              </pkt-alert>
+            </div>
+            <div id="paid-loading" class="mb-size-24" role="status" aria-busy="true" hidden>
+              <pkt-loader delay="300" message="Henter betalte fakturaer …"></pkt-loader>
+            </div>
+
+            <div id="paid-content">
+              <pkt-radio-group id="year-filter" name="year" label="Vis fakturaer fra" layout="horizontal" value="2026" class="mb-size-24">
+                <pkt-radiobutton id="year-2026" value="2026" label="2026"></pkt-radiobutton>
+                <pkt-radiobutton id="year-2025" value="2025" label="2025"></pkt-radiobutton>
+              </pkt-radio-group>
+              <p id="paid-summary" class="pkt-txt-16-medium mb-size-16" role="status"></p>
+              <table id="paid-table" class="pkt-table pkt-table--basic pkt-table--responsive" role="table" aria-labelledby="paid-heading">
+                <thead>
+                  <tr role="row">
+                    <th scope="col">Faktura</th>
+                    <th scope="col">Betalt</th>
+                    <th scope="col" class="pkt-txt-end">Beløp</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {%- for inv in paidInvoices %}
+                  <tr role="row" data-item data-year="{{ inv.year }}"{% if inv.year != "2026" %} hidden{% endif %}>
+                    <td data-label="Faktura">{{ inv.title }}</td>
+                    <td data-label="Betalt">{{ inv.paid }}</td>
+                    <td data-label="Beløp" class="pkt-txt-end pkt-txt-nowrap amount">{{ inv.amount }}</td>
+                  </tr>
+                  {%- endfor %}
+                </tbody>
+              </table>
+            </div>
+            </div>
+          </div>
+
+          {#- ---------------------------------------------------------------- Meldinger #}
+          <div id="meldinger" hidden>
+            <div class="message-tools mb-size-24">
+              <pkt-checkbox isSwitch id="unread-only" name="unread-only" label="Vis bare uleste meldinger"></pkt-checkbox>
+              <pkt-button id="mark-all-read" skin="secondary">Merk alle som lest</pkt-button>
+            </div>
+            <p id="message-count" class="pkt-txt-16-medium mb-size-8" role="status"></p>
+
+            <ul id="message-list" class="message-list text-width" role="list">
+              {%- for m in messages %}
+              <li id="{{ m.id }}" class="message" data-item data-unread="{{ 'true' if m.unread else 'false' }}">
+                <h3 class="message__subject {{ 'pkt-txt-18-medium' if m.unread else 'pkt-txt-18-light' }} mb-size-4">
+                  <button type="button" class="pkt-link message__open">{{ m.subject }}</button>
+                </h3>
+                <p class="message__meta pkt-txt-14 mb-size-8">
+                  <pkt-tag class="message__tag" skin="blue" size="small"{% if not m.unread %} hidden{% endif %}>Ulest</pkt-tag>
+                  <span data-from="{{ m.from }}" data-date="{{ m.date }}">{{ m.from }}, {{ m.date }}</span>
+                </p>
+                <p class="pkt-txt-16-light message__preview">{{ m.body[1] }}</p>
+                <template class="message__body">
+                  {%- for paragraph in m.body %}
+                  <p class="pkt-txt-16-light mb-size-16">{{ paragraph }}</p>
+                  {%- endfor %}
+                </template>
+              </li>
+              {%- endfor %}
+            </ul>
+
+            <div id="messages-empty" class="pkt-color-bg-background-subtle p-size-24 p-size-32--tablet-up text-width" hidden>
+              <p id="messages-empty-title" class="pkt-txt-18-medium mb-size-8">Du har ingen uleste meldinger</p>
+              <p id="messages-empty-text" class="pkt-txt-16-light mb-size-16">Alle meldingene dine er lest. Vi sender deg e-post og SMS når du får en ny.</p>
+              <pkt-button id="show-all-messages" skin="secondary" full-width-on-mobile>Vis alle meldingene</pkt-button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section id="kontaktinformasjon" class="pkt-color-bg-background-subtle py-size-48 py-size-64--tablet-up" tabindex="-1" aria-labelledby="contact-heading">
+        <div class="pkt-container">
+          <h2 id="contact-heading" class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-16">Kontaktinformasjon</h2>
+          <p class="pkt-txt-16-light mb-size-24 text-width">Vi varsler deg her når du får en ny melding eller faktura.</p>
+          <dl class="facts mb-size-24">
+            <dt class="pkt-txt-16-medium">E-post</dt>
+            <dd class="pkt-txt-16-light">kari.nordmann@example.com</dd>
+            <dt class="pkt-txt-16-medium">Mobil</dt>
+            <dd class="pkt-txt-16-light">91 23 45 67</dd>
+          </dl>
+          <p class="pkt-txt-16-light text-width">
+            Vi henter kontaktinformasjonen fra Kontakt- og reservasjonsregisteret. Vil du endre den, gjør du det der.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <div id="logged-out" class="pkt-container pt-size-40 pt-size-64--tablet-up pb-size-64 pb-size-96--tablet-up" hidden>
+      <h1 id="logged-out-heading" class="pkt-txt-36 pkt-txt-54--tablet-up mb-size-16" tabindex="-1">Du er logget ut</h1>
+      <p class="pkt-txt-20-light pkt-txt-24-light--tablet-up mb-size-32 text-width">
+        Takk for besøket. Bruker du en datamaskin som andre også bruker, bør du lukke nettleseren.
+      </p>
+      <pkt-button id="log-in-again" full-width-on-mobile>Logg inn igjen</pkt-button>
+    </div>
+  </main>
+
+  <pkt-footer></pkt-footer>
+</div>
+
+<pkt-modal id="message-modal" headingtext="Melding">
+  <p id="message-modal-meta" class="pkt-txt-14 mb-size-16"></p>
+  <div id="message-modal-body" class="mb-size-16"></div>
+  <div class="pkt-modal__btn-wrapper">
+    <pkt-button id="message-close" skin="secondary" full-width-on-mobile>Lukk meldingen</pkt-button>
+    <pkt-button id="message-mark-unread" skin="tertiary" full-width-on-mobile>Merk som ulest</pkt-button>
+  </div>
+</pkt-modal>
+
+<pkt-modal id="upload-modal" headingtext="Last opp vognkortet">
+  <form id="upload-form" novalidate>
+    <p class="mb-size-24">
+      Vi trenger en kopi av vognkortet for å behandle søknaden din om parkeringstillatelse for beboere.
+      Du kan ta et bilde av det eller laste opp en PDF.
+    </p>
+    <pkt-fileupload id="upload-file" name="vognkort" label="Vognkort" helptext="PDF, JPG eller PNG, maks 10 MB."
+      allowed-formats="pdf,jpg,jpeg,png" accept=".pdf,.jpg,.jpeg,.png" max-file-size="10MB"
+      format-error-message="Filen må være PDF, JPG eller PNG." size-error-message="Filen er for stor. Den kan være maks {maxSize}."
+      class="mb-size-24" fullwidth></pkt-fileupload>
+
+    <div id="upload-errors" class="mb-size-24" tabindex="-1" hidden>
+      <pkt-alert skin="error" title="Vi mangler informasjon fra deg" size="small">
+        <ul class="error-list">
+          <li><a id="upload-error-link" href="#upload-file" class="pkt-link">Last opp en kopi av vognkortet</a></li>
+        </ul>
+      </pkt-alert>
+    </div>
+
+    <div class="pkt-modal__btn-wrapper">
+      <pkt-button type="submit" full-width-on-mobile>Send inn vognkortet</pkt-button>
+      <pkt-button type="button" id="upload-cancel" skin="tertiary" full-width-on-mobile>Avbryt</pkt-button>
+    </div>
+  </form>
+</pkt-modal>

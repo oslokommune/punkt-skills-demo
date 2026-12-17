@@ -1,0 +1,236 @@
+---
+title: Badstuebooking
+description: Bookingside der Oslo-folk velger en av kommunens badstuer, en dag og en ledig tid, og bekrefter med navn og mobilnummer.
+prompt: Make a booking page where residents can book a time slot at one of Oslo kommune's public saunas
+pattern: Booking
+order: 4
+saunas:
+  - id: sorenga
+    name: Sørenga badstue
+    area: Bjørvika
+    place: ved Sørenga sjøbad
+    capacity: 12
+    fullWeekday: 6
+    text: Bjørvika. Flytende badstue ved sjøbadet, med plass til 12.
+  - id: sognsvann
+    name: Sognsvann badstue
+    area: Nordmarka
+    place: ved sørenden av Sognsvann
+    capacity: 8
+    fullWeekday: 0
+    text: Nordmarka. Vedfyrt badstue ved vannet, med plass til 8.
+  - id: huk
+    name: Huk badstue
+    area: Bygdøy
+    place: ved stranda på Huk
+    capacity: 10
+    text: Bygdøy. Badstue med utsikt over fjorden, med plass til 10.
+  - id: hvervenbukta
+    name: Hvervenbukta badstue
+    area: Holmlia
+    place: ved badeplassen i Hvervenbukta
+    capacity: 8
+    text: Holmlia. Rolig badstue med brygge ved Bunnefjorden, med plass til 8.
+---
+<div class="pkt-layout">
+  <pkt-header service-name="Badstuebooking" service-link="/demos/badstue-booking/" position="sticky" scroll-behavior="none"></pkt-header>
+
+  <main id="main-content" class="pkt-container pkt-container--phablet pt-size-40 pt-size-64--tablet-up pb-size-64 pb-size-96--tablet-up">
+
+    {#- Step 1: sauna, date and time. #}
+    <section id="step-1" aria-labelledby="step-1-heading">
+      {#- The step is part of the heading, so screen readers hear it when focus moves to the H1. #}
+      <h1 id="step-1-heading" class="pkt-txt-36 pkt-txt-54--tablet-up mb-size-16" tabindex="-1">
+        <span class="step-caption pkt-txt-16-medium mb-size-8">Steg 1 av 2</span>
+        Book badstue
+      </h1>
+      <p class="pkt-txt-20-light pkt-txt-24-light--tablet-up mb-size-32">
+        Velg badstue, dag og tid. Du kan booke for opptil 4 personer, inntil 14 dager fram i tid.
+      </p>
+
+      <pkt-messagebox skin="blue" title="Før du booker" class="mb-size-40">
+        <ul class="plain-list">
+          <li>Det tar cirka 2 minutter, og det er gratis å bade.</li>
+          <li>Du trenger et mobilnummer. Vi sender koden til døra på SMS.</li>
+          <li>Du må være over 18 år. Barn kan bli med en voksen.</li>
+        </ul>
+      </pkt-messagebox>
+
+      <form id="step-1-form" class="pkt-grid pkt-grid--rowgap-size-32 pkt-grid--rowgap-size-40-tablet-up" novalidate>
+        <div class="pkt-cell pkt-cell--span12">
+          <pkt-radio-group id="sauna" name="badstue" label="Hvilken badstue vil du bruke?" hasTile>
+            {%- for sauna in saunas %}
+            <pkt-radiobutton
+              id="sauna-{{ sauna.id }}"
+              value="{{ sauna.id }}"
+              label="{{ sauna.name }}"
+              checkHelptext="{{ sauna.text }}"
+              data-name="{{ sauna.name }}"
+              data-area="{{ sauna.area }}"
+              data-place="{{ sauna.place }}"
+              data-capacity="{{ sauna.capacity }}"
+              {%- if sauna.fullWeekday is defined %} data-full-weekday="{{ sauna.fullWeekday }}"{% endif %}
+            ></pkt-radiobutton>
+            {%- endfor %}
+          </pkt-radio-group>
+        </div>
+
+        <div class="pkt-cell pkt-cell--span12">
+          <pkt-datepicker id="date" name="dato" label="Dato" helptext="Du kan booke inntil 14 dager fram i tid. Skriv inn datoen, eller velg den i kalenderen."></pkt-datepicker>
+        </div>
+
+        <div class="pkt-cell pkt-cell--span12" id="slot-area" aria-busy="false">
+          {#- Shown until both sauna and date are chosen. #}
+          <div id="slot-placeholder">
+            <p class="pkt-txt-16-medium mb-size-8">Velg tid</p>
+            <p id="slot-placeholder-text" class="pkt-txt-16-light">Velg badstue og dato først, så ser du ledige tider her.</p>
+          </div>
+
+          <div id="slot-loading" hidden>
+            <p class="pkt-txt-16-medium mb-size-16">Velg tid</p>
+            <pkt-loader delay="300" message="Henter ledige tider …"></pkt-loader>
+          </div>
+
+          {#- The day has no free places (fully booked, or today's times have passed). #}
+          <div id="slot-full" class="pkt-color-bg-background-subtle p-size-24" hidden>
+            <p class="pkt-txt-16-medium mb-size-8">Velg tid</p>
+            <p id="slot-full-title" class="pkt-txt-18-medium mb-size-8"></p>
+            <p id="slot-full-text" class="pkt-txt-16-light"></p>
+            <pkt-button id="next-day" skin="secondary" class="mt-size-16" full-width-on-mobile hidden></pkt-button>
+          </div>
+
+          {#- script.js puts the radio group with the day's times here. #}
+          <div id="slot-options"></div>
+
+          <p id="slot-status" class="pkt-sr-only" role="status"></p>
+        </div>
+
+        <div id="step-1-errors" class="pkt-cell pkt-cell--span12" tabindex="-1" hidden>
+          {#- The alert keeps its light background in dark mode, but links inside it would turn light: keep them light-mode. #}
+          <pkt-alert skin="error" title="Vi mangler informasjon fra deg" size="small" data-mode="light">
+            <ul class="plain-list error-list"></ul>
+          </pkt-alert>
+        </div>
+
+        <div class="pkt-cell pkt-cell--span12">
+          <pkt-button type="submit" full-width-on-mobile>Neste</pkt-button>
+        </div>
+      </form>
+    </section>
+
+    {#- Step 2: review the choice, number of people and contact details. #}
+    <section id="step-2" aria-labelledby="step-2-heading" hidden>
+      <h1 id="step-2-heading" class="pkt-txt-36 pkt-txt-54--tablet-up mb-size-16" tabindex="-1">
+        <span class="step-caption pkt-txt-16-medium mb-size-8">Steg 2 av 2</span>
+        Bekreft bookingen
+      </h1>
+      <p class="pkt-txt-20-light pkt-txt-24-light--tablet-up mb-size-32">
+        Sjekk at tiden stemmer, og fortell oss hvem du er. Vi sender bekreftelsen på SMS.
+      </p>
+
+      <div class="pkt-color-bg-background-subtle p-size-24 mb-size-40">
+        <h2 id="choice-heading" class="pkt-txt-18-medium pkt-txt-24-medium--tablet-up mb-size-16">Du har valgt</h2>
+        <dl class="facts mb-size-16">
+          <div>
+            <dt class="pkt-txt-16-medium">Badstue</dt>
+            <dd class="pkt-txt-16-light" data-fill="sauna"></dd>
+          </div>
+          <div>
+            <dt class="pkt-txt-16-medium">Dato</dt>
+            <dd class="pkt-txt-16-light" data-fill="date"></dd>
+          </div>
+          <div>
+            <dt class="pkt-txt-16-medium">Tid</dt>
+            <dd class="pkt-txt-16-light" data-fill="time"></dd>
+          </div>
+        </dl>
+        <button type="button" id="change-choice" class="pkt-link pkt-txt-16">Endre badstue, dato eller tid</button>
+      </div>
+
+      <form id="step-2-form" class="pkt-grid pkt-grid--rowgap-size-32 pkt-grid--rowgap-size-40-tablet-up" novalidate>
+        <div class="pkt-cell pkt-cell--span12" id="people-area">
+          {#- script.js puts the "Hvor mange skal bade?" radio group here, limited to the free places. #}
+          <div id="people-options"></div>
+          <div id="people-single" hidden>
+            <p class="pkt-txt-16-medium mb-size-8">Antall personer</p>
+            <p class="pkt-txt-16-light">Du booker 1 plass. Det er bare 1 ledig plass igjen på denne tiden.</p>
+          </div>
+        </div>
+
+        <div class="pkt-cell pkt-cell--span12">
+          <pkt-textinput id="name" name="navn" label="Navn" autocomplete="name" required></pkt-textinput>
+        </div>
+
+        {#- An 8-digit number doesn't need the full width from tablet up. #}
+        <div class="pkt-cell pkt-cell--span12 pkt-cell--span6-tablet-up">
+          <pkt-textinput id="mobile" name="mobil" label="Mobilnummer" type="tel" autocomplete="tel" required
+            helptext="Vi sender bekreftelsen og koden til døra hit."></pkt-textinput>
+        </div>
+
+        <div id="step-2-errors" class="pkt-cell pkt-cell--span12" tabindex="-1" hidden>
+          {#- The alert keeps its light background in dark mode, but links inside it would turn light: keep them light-mode. #}
+          <pkt-alert skin="error" title="Vi mangler informasjon fra deg" size="small" data-mode="light">
+            <ul class="plain-list error-list"></ul>
+          </pkt-alert>
+        </div>
+
+        <div class="pkt-cell pkt-cell--span12 actions">
+          <pkt-button type="submit" id="confirm" full-width-on-mobile>Bekreft booking</pkt-button>
+          <pkt-button type="button" skin="secondary" id="previous-step" full-width-on-mobile>Forrige steg</pkt-button>
+        </div>
+      </form>
+    </section>
+
+    {#- Receipt. #}
+    <section id="receipt" aria-labelledby="receipt-heading" hidden>
+      <h1 id="receipt-heading" class="pkt-txt-36 pkt-txt-54--tablet-up mb-size-24" tabindex="-1">Bookingen er bekreftet</h1>
+
+      <pkt-alert skin="success" class="mb-size-40" data-mode="light">
+        <p>Vi har sendt bekreftelsen på SMS til <span class="pkt-txt-16-medium pkt-txt-nowrap" data-fill="mobile"></span>.</p>
+      </pkt-alert>
+
+      <h2 class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-16">Bookingen din</h2>
+      <dl class="facts mb-size-48">
+        <div>
+          <dt class="pkt-txt-16-medium">Badstue</dt>
+          <dd class="pkt-txt-16-light"><span data-fill="sauna"></span>, <span data-fill="place"></span></dd>
+        </div>
+        <div>
+          <dt class="pkt-txt-16-medium">Dato</dt>
+          <dd class="pkt-txt-16-light" data-fill="date"></dd>
+        </div>
+        <div>
+          <dt class="pkt-txt-16-medium">Tid</dt>
+          <dd class="pkt-txt-16-light" data-fill="time"></dd>
+        </div>
+        <div>
+          <dt class="pkt-txt-16-medium">Antall personer</dt>
+          <dd class="pkt-txt-16-light" data-fill="people"></dd>
+        </div>
+        <div>
+          <dt class="pkt-txt-16-medium">Referansenummer</dt>
+          <dd class="pkt-txt-16-light" data-fill="reference"></dd>
+        </div>
+      </dl>
+
+      <h2 class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-16">Dette skjer nå</h2>
+      <ol class="next-steps mb-size-48">
+        <li class="pkt-txt-16-light">En time før du skal bade, får du koden til døra på SMS.</li>
+        <li class="pkt-txt-16-light">Garderoben åpner 10 minutter før tiden din. Ta med håndkle og badetøy.</li>
+        <li class="pkt-txt-16-light">Når tiden er over, må du ut av badstua, så neste gruppe kan komme inn.</li>
+      </ol>
+
+      <h2 class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-16">Kan du ikke komme?</h2>
+      <p class="pkt-txt-16-light mb-size-16">
+        Avbestill med lenken i SMS-en senest 2 timer før, så får noen andre plassen.
+      </p>
+      <p class="pkt-txt-16-light mb-size-40">
+        Har du spørsmål, kan du ringe Oslo kommune på <span class="pkt-txt-nowrap">21 80 21 80</span>.
+      </p>
+
+      <pkt-button skin="secondary" id="book-again" full-width-on-mobile>Book en ny tid</pkt-button>
+    </section>
+  </main>
+
+  <pkt-footer></pkt-footer>
+</div>

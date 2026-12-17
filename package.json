@@ -1,0 +1,19 @@
+{
+  "name": "punkt-skills-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demo-sider bygget fra prompter med Punkt-skillene (punkt-designsystem-pluginen for Claude Code).",
+  "type": "module",
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy",
+    "screenshot": "node scripts/screenshot.js",
+    "axe": "node scripts/axe.js",
+    "thumbnails": "node scripts/thumbnails.js"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@axe-core/playwright": "^4.14.1",
+    "playwright": "^1.66.0"
+  }
+}

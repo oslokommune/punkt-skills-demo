@@ -1,0 +1,64 @@
+/* Badstuebooking: layout helpers only. Colours, type and spacing come from Punkt. */
+
+/* Punkt bug workaround: a radio tile is 22.5rem wide (max-width: 100%), and the fieldset of
+   pkt-radio-group keeps the browser default min-inline-size: min-content. The fieldset then
+   grows to 360px, wider than the column on a 360px screen, and the page scrolls sideways.
+   The radios sit in a column flexbox with align-items: start, so they don't shrink either.
+   Let the fieldset shrink and cap each radio at the column; the tile's own max-width does the rest. */
+pkt-radio-group fieldset {
+  min-inline-size: 0;
+}
+
+pkt-radio-group pkt-radiobutton {
+  max-inline-size: 100%;
+}
+
+/* "Steg 1 av 2" above the step's title, inside the H1. */
+.step-caption {
+  display: block;
+}
+
+.plain-list {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+/* "Du har valgt" and "Bookingen din": label above value on mobile, side by side from tablet. */
+.facts {
+  display: grid;
+  gap: 1rem;
+  margin-block-start: 0;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+@media (min-width: 48rem) {
+  .facts > div {
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    column-gap: 1.5rem;
+  }
+}
+
+.next-steps {
+  display: grid;
+  gap: 0.5rem;
+  margin-block-start: 0;
+  padding-inline-start: 1.5rem;
+}
+
+/* Primary then secondary, left-aligned. Stacked on mobile, in a row from tablet. */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}

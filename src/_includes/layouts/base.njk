@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {#- Punkt's recommended CSP (punkt-components/csp.md), plus cdn.web.oslo.kommune.no for the
+      global header and footer payload. In production, send it as an HTTP header instead. #}
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' https://punkt-cdn.oslo.kommune.no/; img-src 'self' https://punkt-cdn.oslo.kommune.no/ blob:; script-src 'self' https://punkt-cdn.oslo.kommune.no/; style-src 'self' 'unsafe-inline' https://punkt-cdn.oslo.kommune.no/; connect-src 'self' https://punkt-cdn.oslo.kommune.no/ https://cdn.ikoner.oslo.kommune.no/ https://cdn.web.oslo.kommune.no/;" />
+  <title>{{ title }}{% if not isIndex %} – Punkt skills-demo{% endif %}</title>
+  {%- if description %}
+  <meta name="description" content="{{ description }}" />
+  {%- endif %}
+  <script src="/assets/js/color-mode.js"></script>
+  <link rel="stylesheet" href="{{ punktCdn }}/css/pkt.min.css" />
+  <link rel="stylesheet" href="{{ punktCdn }}/css/pkt-spacing-responsive.min.css" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  {%- if page.inputPath | siblingExists("style.css") and "/demos/" in page.inputPath %}
+  <link rel="stylesheet" href="style.css" />
+  {%- endif %}
+  <!-- punkt-elements:{{ components | join(",") if components else "" }} -->
+  {%- if page.inputPath | siblingExists("script.js") and "/demos/" in page.inputPath %}
+  <script type="module" src="script.js"></script>
+  {%- endif %}
+</head>
+<body>
+  <a href="#main-content" class="pkt-skiplink">Hopp til hovedinnhold</a>
+  {{ content | safe }}
+</body>
+</html>

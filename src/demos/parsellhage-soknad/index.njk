@@ -1,0 +1,267 @@
+---
+title: Søk om parsellhage
+description: Søknad i fire steg der Oslo-folk kan søke om en parsell i en av kommunens parsellhager.
+prompt: Make an application form where residents can apply for an allotment garden plot (parsellhage) in Oslo
+pattern: Skjema
+order: 2
+gardens:
+  - value: ekeberg
+    name: Ekeberg
+    district: Nordstrand
+  - value: furuset
+    name: Furuset
+    district: Alna
+  - value: holmlia
+    name: Holmlia
+    district: Søndre Nordstrand
+  - value: roa
+    name: Røa
+    district: Vestre Aker
+  - value: sofienberg
+    name: Sofienberg
+    district: Grünerløkka
+  - value: torshov
+    name: Torshov
+    district: Sagene
+  - value: toyen
+    name: Tøyen
+    district: Gamle Oslo
+  - value: ullevaal
+    name: Ullevål
+    district: Nordre Aker
+plots:
+  - value: halv
+    label: Halv parsell
+    help: Cirka 12 m². 450 kr per sesong.
+    price: 450 kr
+  - value: hel
+    label: Hel parsell
+    help: Cirka 25 m². 800 kr per sesong.
+    price: 800 kr
+  - value: hoybed
+    label: Høybed
+    help: Cirka 3 m² i arbeidshøyde, tilpasset rullestol. 250 kr per sesong.
+    price: 250 kr
+---
+<div class="pkt-layout">
+  <pkt-header service-name="Parsellhager" position="sticky" scroll-behavior="none"></pkt-header>
+
+  <main id="main-content">
+    <div class="pkt-container pkt-container--phablet pt-size-40 pt-size-64--tablet-up pb-size-64 pb-size-96--tablet-up">
+      <h1 class="pkt-txt-36 pkt-txt-54--tablet-up mb-size-16">Søk om parsellhage</h1>
+
+      <div id="intro">
+        <p class="pkt-txt-20-light pkt-txt-24-light--tablet-up mb-size-32">
+          Dyrk grønnsaker, urter og blomster i en av Oslo kommunes åtte parsellhager.
+          Søk innen 01.03.2027 for å være med når vi fordeler parsellene for sesongen 2027.
+        </p>
+        <pkt-messagebox skin="blue" title="Før du starter" class="mb-size-40 mb-size-48--tablet-up">
+          <ul class="plain-list">
+            <li>Du må være over 18 år og bo i Oslo.</li>
+            <li>Søknaden har 4 steg og tar cirka 5 minutter.</li>
+            <li>Skal du dele parsellen med noen, trenger du navnet deres.</li>
+            <li>Alle som får parsell, må være med på to dugnader i sesongen.</li>
+          </ul>
+        </pkt-messagebox>
+      </div>
+
+      <form id="application" novalidate>
+        <pkt-progressbar id="progress" title="Steg 1 av 4" valueCurrent="1" valueMax="4"
+          ariaValueText="Steg 1 av 4" ariaLive="off" class="mb-size-32"></pkt-progressbar>
+
+        {#- Step 1 ------------------------------------------------------------------------- #}
+        <section id="step-1" class="step" data-step="1" data-title="Hage og parsell" aria-labelledby="step-1-heading">
+          <h2 id="step-1-heading" class="step-heading pkt-txt-26 pkt-txt-36--tablet-up mb-size-24" tabindex="-1">Hage og parsell</h2>
+
+          <pkt-select id="hage" name="hage" label="Parsellhage" required fullwidth
+            helptext="Velg hagen som er lettest for deg å komme til."
+            class="mb-size-24 mb-size-32--tablet-up">
+            <option value="">Velg parsellhage</option>
+            {%- for garden in gardens %}
+            <option value="{{ garden.value }}">{{ garden.name }} ({{ garden.district }})</option>
+            {%- endfor %}
+          </pkt-select>
+
+          <pkt-radio-group id="storrelse" name="storrelse" label="Hvor stor parsell vil du ha?" required
+            class="mb-size-24 mb-size-32--tablet-up">
+            {%- for plot in plots %}
+            <pkt-radiobutton id="storrelse-{{ plot.value }}" value="{{ plot.value }}" label="{{ plot.label }}"
+              checkHelptext="{{ plot.help }}" data-price="{{ plot.price }}"></pkt-radiobutton>
+            {%- endfor %}
+          </pkt-radio-group>
+
+          <pkt-radio-group id="annen-hage" name="annen-hage" label="Kan vi tilby deg en parsell i en annen hage?" required
+            helptext="Noen hager har flere års ventetid. Da kan du få plass raskere i en hage i nærheten.">
+            <pkt-radiobutton id="annen-hage-ja" value="ja" label="Ja, en annen hage i nærheten passer også"></pkt-radiobutton>
+            <pkt-radiobutton id="annen-hage-nei" value="nei" label="Nei, bare hagen jeg har valgt"></pkt-radiobutton>
+          </pkt-radio-group>
+
+          <div class="error-summary mt-size-40" tabindex="-1" hidden>
+            <pkt-alert skin="error" title="Vi mangler informasjon fra deg" size="small">
+              <ul class="plain-list error-list pkt-color-txt-text-body-default" data-mode="light"></ul>
+            </pkt-alert>
+          </div>
+
+          <div class="form-buttons mt-size-40">
+            <pkt-button type="submit" class="next-button" full-width-on-mobile>Neste</pkt-button>
+          </div>
+        </section>
+
+        {#- Step 2 ------------------------------------------------------------------------- #}
+        <section id="step-2" class="step" data-step="2" data-title="Om deg" aria-labelledby="step-2-heading" hidden>
+          <h2 id="step-2-heading" class="step-heading pkt-txt-26 pkt-txt-36--tablet-up mb-size-24" tabindex="-1">Om deg</h2>
+
+          <pkt-textinput id="fornavn" name="fornavn" label="Fornavn" autocomplete="given-name" required fullwidth
+            class="mb-size-24 mb-size-32--tablet-up"></pkt-textinput>
+          <pkt-textinput id="etternavn" name="etternavn" label="Etternavn" autocomplete="family-name" required fullwidth
+            class="mb-size-24 mb-size-32--tablet-up"></pkt-textinput>
+          <pkt-textinput id="adresse" name="adresse" label="Adresse" autocomplete="street-address" required fullwidth
+            helptext="Gateadresse og husnummer, for eksempel Storgata 12B."
+            class="mb-size-24 mb-size-32--tablet-up"></pkt-textinput>
+          <pkt-textinput id="postnummer" name="postnummer" label="Postnummer" autocomplete="postal-code" required
+            helptext="Du må bo i Oslo for å søke."
+            class="field-postnummer mb-size-24 mb-size-32--tablet-up"></pkt-textinput>
+          <pkt-textinput id="epost" name="epost" label="E-postadresse" type="email" autocomplete="email" required fullwidth
+            helptext="Vi sender svaret på søknaden hit."
+            class="mb-size-24 mb-size-32--tablet-up"></pkt-textinput>
+          <pkt-textinput id="mobil" name="mobil" label="Mobilnummer" type="tel" autocomplete="tel" required
+            helptext="Vi sender deg en SMS når det er din tur til å få parsell."
+            class="field-mobil"></pkt-textinput>
+
+          <div class="error-summary mt-size-40" tabindex="-1" hidden>
+            <pkt-alert skin="error" title="Vi mangler informasjon fra deg" size="small">
+              <ul class="plain-list error-list pkt-color-txt-text-body-default" data-mode="light"></ul>
+            </pkt-alert>
+          </div>
+
+          <div class="form-buttons mt-size-40">
+            <pkt-button type="submit" class="next-button" full-width-on-mobile>Neste</pkt-button>
+            <pkt-button type="button" skin="secondary" class="prev-button" full-width-on-mobile>Forrige steg</pkt-button>
+          </div>
+        </section>
+
+        {#- Step 3 ------------------------------------------------------------------------- #}
+        <section id="step-3" class="step" data-step="3" data-title="Erfaring og deling" aria-labelledby="step-3-heading" hidden>
+          <h2 id="step-3-heading" class="step-heading pkt-txt-26 pkt-txt-36--tablet-up mb-size-24" tabindex="-1">Erfaring og deling</h2>
+
+          <pkt-radio-group id="erfaring" name="erfaring" label="Har du dyrket grønnsaker før?" required
+            helptext="Er du ny, får du tilbud om et gratis nybegynnerkurs i april."
+            class="mb-size-24 mb-size-32--tablet-up">
+            <pkt-radiobutton id="erfaring-ja" value="ja" label="Ja, jeg har hatt parsell eller kjøkkenhage"></pkt-radiobutton>
+            <pkt-radiobutton id="erfaring-litt" value="litt" label="Litt, for eksempel på balkongen"></pkt-radiobutton>
+            <pkt-radiobutton id="erfaring-nei" value="nei" label="Nei, dette blir første gang"></pkt-radiobutton>
+          </pkt-radio-group>
+
+          <pkt-radio-group id="deling" name="deling" label="Skal du dele parsellen med noen?" required
+            class="mb-size-24 mb-size-32--tablet-up">
+            <pkt-radiobutton id="deling-nei" value="nei" label="Nei, jeg skal ha den alene"></pkt-radiobutton>
+            <pkt-radiobutton id="deling-ja" value="ja" label="Ja, jeg skal dele den med en annen"></pkt-radiobutton>
+            {#- Shown while "Ja" is selected (punkt-components/forms.md, "Other" option with a text field). #}
+            <pkt-textinput id="deling-navn" name="deling-navn" label="Navnet til den du deler med" autocomplete="off" fullwidth
+              helptext="Den du deler med, kan bruke parsellen og ta dugnadene sammen med deg."
+              class="mt-size-16" hidden disabled></pkt-textinput>
+          </pkt-radio-group>
+
+          <pkt-textarea id="annet" name="annet" label="Er det noe annet vi bør vite?" optionalTag fullwidth rows="4"
+            counterMaxLength="500"
+            helptext="For eksempel om du trenger tilrettelegging, som kort vei fra porten."></pkt-textarea>
+
+          <div class="error-summary mt-size-40" tabindex="-1" hidden>
+            <pkt-alert skin="error" title="Vi mangler informasjon fra deg" size="small">
+              <ul class="plain-list error-list pkt-color-txt-text-body-default" data-mode="light"></ul>
+            </pkt-alert>
+          </div>
+
+          <div class="form-buttons mt-size-40">
+            <pkt-button type="submit" class="next-button" full-width-on-mobile>Neste</pkt-button>
+            <pkt-button type="button" skin="secondary" class="prev-button" full-width-on-mobile>Forrige steg</pkt-button>
+          </div>
+        </section>
+
+        {#- Step 4: summary ---------------------------------------------------------------- #}
+        <section id="step-4" class="step" data-step="4" data-title="Se over og send inn" aria-labelledby="step-4-heading" hidden>
+          <h2 id="step-4-heading" class="step-heading pkt-txt-26 pkt-txt-36--tablet-up mb-size-16" tabindex="-1">Se over og send inn</h2>
+          <p class="pkt-txt-16-light mb-size-32">Sjekk at alt stemmer før du sender inn søknaden.</p>
+
+          <div class="summary-group mb-size-32">
+            <h3 id="summary-1-heading" class="pkt-txt-22 pkt-txt-30--tablet-up mb-size-16">Hage og parsell</h3>
+            <dl class="summary-list" data-summary="1"></dl>
+            <button type="button" class="pkt-link pkt-link--icon-left edit-button" data-edit="1">
+              <pkt-icon name="edit" class="pkt-link__icon" aria-hidden="true"></pkt-icon>Endre hage og parsell
+            </button>
+          </div>
+
+          <div class="summary-group mb-size-32">
+            <h3 id="summary-2-heading" class="pkt-txt-22 pkt-txt-30--tablet-up mb-size-16">Om deg</h3>
+            <dl class="summary-list" data-summary="2"></dl>
+            <button type="button" class="pkt-link pkt-link--icon-left edit-button" data-edit="2">
+              <pkt-icon name="edit" class="pkt-link__icon" aria-hidden="true"></pkt-icon>Endre opplysningene om deg
+            </button>
+          </div>
+
+          <div class="summary-group mb-size-40">
+            <h3 id="summary-3-heading" class="pkt-txt-22 pkt-txt-30--tablet-up mb-size-16">Erfaring og deling</h3>
+            <dl class="summary-list" data-summary="3"></dl>
+            <button type="button" class="pkt-link pkt-link--icon-left edit-button" data-edit="3">
+              <pkt-icon name="edit" class="pkt-link__icon" aria-hidden="true"></pkt-icon>Endre erfaring og deling
+            </button>
+          </div>
+
+          <pkt-checkbox-group id="dugnad" name="dugnad" label="Dugnad" required
+            helptext="Alle som har parsell, må være med på to dugnader i sesongen. Da rydder vi stier, sorterer kompost og holder redskapsboden i orden.">
+            <pkt-checkbox id="dugnad-ja" value="ja" label="Jeg vil være med på to dugnader i sesongen"></pkt-checkbox>
+          </pkt-checkbox-group>
+
+          <div class="error-summary mt-size-40" tabindex="-1" hidden>
+            <pkt-alert skin="error" title="Vi mangler informasjon fra deg" size="small">
+              <ul class="plain-list error-list pkt-color-txt-text-body-default" data-mode="light"></ul>
+            </pkt-alert>
+          </div>
+
+          <div class="form-buttons mt-size-40">
+            <pkt-button type="submit" id="send-button" full-width-on-mobile>Send inn søknad</pkt-button>
+            <pkt-button type="button" skin="secondary" class="prev-button" full-width-on-mobile>Forrige steg</pkt-button>
+          </div>
+        </section>
+      </form>
+
+      {#- Receipt ------------------------------------------------------------------------- #}
+      <section id="receipt" hidden>
+        <div id="receipt-alert" tabindex="-1" class="mb-size-40">
+          <pkt-alert skin="success" title="Søknaden er sendt">
+            <p>Vi har sendt en kopi av søknaden til <span id="receipt-email" class="pkt-txt-16-medium"></span>.</p>
+          </pkt-alert>
+        </div>
+
+        <dl class="summary-list mb-size-40">
+          <dt class="pkt-txt-16-medium">Referansenummer</dt>
+          <dd class="pkt-txt-16-light" id="receipt-reference"></dd>
+          <dt class="pkt-txt-16-medium">Sendt</dt>
+          <dd class="pkt-txt-16-light" id="receipt-sent"></dd>
+          <dt class="pkt-txt-16-medium">Parsellhage</dt>
+          <dd class="pkt-txt-16-light" id="receipt-garden"></dd>
+        </dl>
+
+        <h2 id="receipt-heading" class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-16">Hva skjer nå?</h2>
+        <ol class="plain-list receipt-steps mb-size-40">
+          <li>Vi fordeler parsellene for sesongen 2027 i mars.</li>
+          <li>Du får svar på e-post innen 31.03.2027.</li>
+          <li>Får du plass, får du en faktura på <span id="receipt-price"></span>. Sesongen varer fra 15.04.2027 til 31.10.2027.</li>
+          <li>Får du ikke plass i år, står du på ventelisten og beholder plassen din på den til neste år.</li>
+        </ol>
+
+        <h2 class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-16">Har du spørsmål?</h2>
+        <p class="pkt-txt-16-light mb-size-32">
+          Ring Oslo kommune på 21 80 21 80 hverdager 08:00–15:30. Oppgi referansenummeret,
+          så finner vi søknaden din. Du kan også ringe hvis du vil endre eller trekke søknaden.
+        </p>
+
+        <div class="form-buttons">
+          <pkt-button type="button" skin="secondary" variant="icon-left" iconName="print" id="print-button" full-width-on-mobile>Skriv ut kvitteringen</pkt-button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <pkt-footer></pkt-footer>
+</div>

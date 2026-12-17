@@ -1,0 +1,111 @@
+---
+layout: layouts/base.njk
+title: Punkt skills-demo
+isIndex: true
+description: Nettsider bygget av Claude Code fra én prompt, med Punkt-skillene til Oslo kommune.
+---
+<div class="pkt-layout">
+  <pkt-header service-name="Punkt skills-demo" service-link="/"></pkt-header>
+
+  <main id="main-content">
+    <div class="pkt-container pt-size-40 pt-size-64--tablet-up pb-size-64 pb-size-96--tablet-up">
+      <div class="pkt-grid">
+        <div class="pkt-cell pkt-cell--span12 pkt-cell--span8-laptop-up">
+          <h1 class="pkt-txt-36 pkt-txt-54--tablet-up mb-size-16">Fra prompt til Punkt-side</h1>
+          <p class="pkt-txt-20-light pkt-txt-24-light--tablet-up mb-size-48 mb-size-64--tablet-up">
+            Hver side her er bygget av Claude Code fra én prompt, med Punkt-skillene til Oslo kommune.
+            Velg en demo for å se resultatet, eller lag din egen.
+          </p>
+        </div>
+      </div>
+
+      <section aria-labelledby="demoer-heading" class="mb-size-64 mb-size-96--tablet-up">
+        <h2 id="demoer-heading" class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-24">Demoer</h2>
+        {%- if collections.demos.length %}
+        <ul class="pkt-grid demo-list" role="list">
+          {%- for demo in collections.demos %}
+          {%- set thumb = "src/assets/thumbs/" + demo.page.fileSlug + ".jpg" %}
+          <li class="pkt-cell pkt-cell--span12 pkt-cell--span6-tablet-up pkt-cell--span4-laptop-up">
+            <pkt-card
+              skin="outlined"
+              heading="{{ demo.data.title }}"
+              clickCardLink="{{ demo.url }}"
+              {%- if thumb | fileExists %}
+              image="{{ { src: '/assets/thumbs/' + demo.page.fileSlug + '.jpg', alt: '' } | dump }}"
+              imageAspect="16-9"
+              {%- endif %}
+              {%- if demo.data.pattern %}
+              tags="{{ [{ text: demo.data.pattern }] | dump }}"
+              {%- endif %}
+            >
+              <p class="mb-size-16">{{ demo.data.description }}</p>
+              <p class="demo-prompt pkt-txt-14-light"><span class="pkt-sr-only">Prompt:</span>«{{ demo.data.prompt }}»</p>
+            </pkt-card>
+          </li>
+          {%- endfor %}
+        </ul>
+        {%- else %}
+        <p class="pkt-txt-16-light">
+          Ingen demoer ennå. Lag den første med <code>/new-demo</code> i Claude Code.
+        </p>
+        {%- endif %}
+      </section>
+
+      <div class="pkt-grid">
+        <section aria-labelledby="slik-heading" class="pkt-cell pkt-cell--span12 pkt-cell--span6-laptop-up mb-size-48">
+          <h2 id="slik-heading" class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-16">Slik er demoene laget</h2>
+          <p class="pkt-txt-16-light mb-size-16">
+            Claude Code følger samme fremgangsmåte for hver prompt:
+          </p>
+          <ol class="pkt-txt-16-light">
+            <li>Finner ut hvem brukeren er og hva de skal gjøre på siden.</li>
+            <li>Velger sidemønster, innholdsbredde og Punkt-komponenter.</li>
+            <li>Skriver teksten i klarspråk.</li>
+            <li>Bygger siden med Punkt CSS og Punkt Elements fra CDN-en.</li>
+            <li>Tar skjermbilder i fire bredder, i lys og mørk modus, og sjekker siden med axe.</li>
+            <li>Gjør en designgjennomgang og retter feil til ingen kritiske eller alvorlige funn er igjen.</li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="skills-heading" class="pkt-cell pkt-cell--span12 pkt-cell--span6-laptop-up mb-size-48">
+          <h2 id="skills-heading" class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-16">Skillene som brukes</h2>
+          <dl class="pkt-txt-16-light">
+            <dt class="pkt-txt-16-medium">punkt-ux-design</dt>
+            <dd class="mb-size-8 ml-size-0">Sidemønstre, valg av komponenter, visuelt hierarki og tilstander.</dd>
+            <dt class="pkt-txt-16-medium">punkt-ux-writing</dt>
+            <dd class="mb-size-8 ml-size-0">Klarspråk i overskrifter, knapper, lenker og meldinger.</dd>
+            <dt class="pkt-txt-16-medium">punkt-form-design</dt>
+            <dd class="mb-size-8 ml-size-0">Skjemaer, validering og feilmeldinger.</dd>
+            <dt class="pkt-txt-16-medium">punkt-components</dt>
+            <dd class="mb-size-8 ml-size-0">Punkt Elements (web components), attributter og hendelser.</dd>
+            <dt class="pkt-txt-16-medium">punkt-css</dt>
+            <dd class="mb-size-8 ml-size-0">Layout, grid, typografi, farger, avstander og mørk modus.</dd>
+            <dt class="pkt-txt-16-medium">punkt-accessibility</dt>
+            <dd class="mb-size-8 ml-size-0">WCAG 2.1 AA og Punkts sjekklister for universell utforming.</dd>
+            <dt class="pkt-txt-16-medium">punkt-design-review</dt>
+            <dd class="ml-size-0">Gjennomgang av ferdig side, med funn sortert etter alvorlighet.</dd>
+          </dl>
+        </section>
+      </div>
+
+      <section aria-labelledby="lag-heading">
+        <h2 id="lag-heading" class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-16">Lag din egen demo</h2>
+        <p class="pkt-txt-16-light mb-size-16">
+          Åpne prosjektet i Claude Code, start utviklingsserveren med <code>npm run dev</code>
+          og skriv prompten etter <code>/new-demo</code>:
+        </p>
+        <pre class="demo-code pkt-txt-14 mb-size-16"><code>/new-demo Make a website for a puppy adoption service from Oslo kommune</code></pre>
+        <p class="pkt-txt-16-light">
+          Den nye demoen dukker opp i listen over når den er ferdig.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <pkt-footer-simple
+    links="{{ [
+      { href: 'https://punkt.oslo.kommune.no', text: 'Punkt designsystem', external: true },
+      { href: 'https://github.com/oslokommune/claude-marketplace', text: 'Punkt-skillene for Claude Code', external: true }
+    ] | dump }}"
+  ></pkt-footer-simple>
+</div>

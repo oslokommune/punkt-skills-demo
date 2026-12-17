@@ -1,0 +1,64 @@
+/* Kildesortering: layout helpers only. Colours, type and spacing come from Punkt. */
+
+/* Space between the H2 sections (size-64 on mobile, size-80 from tablet). */
+.section {
+  margin-block-end: 4rem;
+}
+
+@media (min-width: 768px) {
+  .section {
+    margin-block-end: 5rem;
+  }
+}
+
+.bags,
+.related {
+  list-style: none;
+  padding: 0;
+  margin-block-start: 0;
+}
+
+.related {
+  margin-block-end: 0;
+}
+
+/* Same bullet everywhere, also in the lists nested inside the bag list. */
+.text-list {
+  margin-block: 0;
+  padding-inline-start: 1.25rem;
+  list-style-type: disc;
+}
+
+/* The bag colour, as a decorative square with Punkt's shopping-bag icon. The colours are
+   brand surfaces (purple has no semantic token), so they stay the same in dark mode, and the
+   icon keeps its dark-blue fill on them. The text next to it names the colour. */
+.bag-swatch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  font-size: 2.5rem;
+  --fg-color: var(--pkt-color-text-body-dark);
+}
+
+.bag-swatch--green {
+  background-color: var(--pkt-color-surface-strong-green);
+}
+
+.bag-swatch--purple {
+  background-color: var(--pkt-color-brand-purple-1000);
+}
+
+.bag-swatch--gray {
+  background-color: var(--pkt-color-surface-strong-gray);
+}
+
+/* Link cards in one row share the tallest card's height. */
+.related > li {
+  display: flex;
+}
+
+.related pkt-linkcard {
+  flex: 1;
+}

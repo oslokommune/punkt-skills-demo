@@ -1,0 +1,13 @@
+---
+layout: layouts/base.njk
+---
+{#- Gallery chrome: not part of the demo itself. It sits outside .pkt-layout so the demo's
+    own header, main and footer keep their grid rows. #}
+<aside class="demo-bar pkt-color-bg-surface-strong-dark-blue pkt-color-txt-text-body-default" data-mode="dark" aria-label="Om demoen">
+  <div class="demo-bar__inner pkt-container">
+    <pkt-link href="/" iconName="chevron-thin-left" class="demo-bar__back pkt-txt-14">Alle demoer</pkt-link>
+    <p class="demo-bar__prompt pkt-txt-14-light"><span class="pkt-txt-14-medium">Prompt:</span> «{{ prompt }}»</p>
+    <pkt-checkbox isSwitch id="color-mode-switch" name="color-mode" label="Mørk modus" labelPosition="left" class="demo-bar__switch"></pkt-checkbox>
+  </div>
+</aside>
+{{ content | safe }}

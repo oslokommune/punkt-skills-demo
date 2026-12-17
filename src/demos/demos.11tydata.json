@@ -1,0 +1,4 @@
+{
+  "layout": "layouts/demo.njk",
+  "tags": "demo"
+}

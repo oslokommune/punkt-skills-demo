@@ -1,0 +1,224 @@
+---
+title: Mine byggesaker
+description: Internt dashbord der saksbehandlere i Plan- og bygningsetaten følger opp byggesøknadene som er tildelt dem.
+prompt: Make an internal dashboard where caseworkers at the Planning and Building Agency follow up the building permit applications assigned to them
+pattern: Dashbord
+order: 3
+statuses:
+  - value: ny
+    label: Ny søknad
+  - value: behandling
+    label: Under behandling
+  - value: dokumenter
+    label: Nye dokumenter
+  - value: venter
+    label: Venter på søker
+  - value: vedtak
+    label: Klar til vedtak
+---
+<div class="pkt-layout">
+  {#- Internal tool for logged-in employees: service header with the user and a log-out button
+      (punkt-ux-design/layout-and-page-patterns.md). No navigation links: this demo has one page. #}
+  <pkt-header
+    service-name="Byggesaker"
+    service-link="/demos/byggesak-dashboard/"
+    user="{{ { name: 'Kari Nordmann' } | dump }}"
+    log-out-button-placement="header"
+    has-log-out
+    position="sticky"
+    scroll-behavior="none"
+  ></pkt-header>
+
+  <main id="main-content">
+    <div class="pkt-container pkt-container--desktop pt-size-40 pt-size-64--tablet-up pb-size-64 pb-size-96--tablet-up">
+      <h1 class="pkt-txt-36 pkt-txt-54--tablet-up mb-size-16">Mine byggesaker</h1>
+      <p class="pkt-txt-20-light pkt-txt-24-light--tablet-up mb-size-40 mb-size-56--tablet-up ingress">
+        Byggesøknadene som er tildelt deg. Sakene med kortest frist står øverst.
+      </p>
+
+      {#- Shown instead of the dashboard when the cases can't be loaded (?tilstand=feil). #}
+      <div id="load-error" class="mb-size-40" hidden>
+        <pkt-alert skin="error" title="Vi fikk ikke hentet sakene dine">
+          <p class="mb-size-16">Beklager, saksarkivet svarer ikke akkurat nå. Prøv igjen om noen minutter.</p>
+          <pkt-button skin="secondary" size="small" id="retry">Prøv igjen</pkt-button>
+        </pkt-alert>
+      </div>
+
+      {#- Shown when no cases are assigned (?tilstand=tom). #}
+      <div id="no-cases" class="empty-state pkt-color-bg-background-subtle p-size-24 p-size-32--tablet-up" hidden>
+        <h2 class="pkt-txt-22-medium mb-size-8">Du har ingen saker nå</h2>
+        <p class="pkt-txt-16-light">Når lederen din fordeler en byggesøknad til deg, dukker den opp her. Du får også en e-post.</p>
+      </div>
+
+      <div id="dashboard">
+        <section class="mb-size-56 mb-size-80--tablet-up" aria-labelledby="followup-heading">
+          <h2 id="followup-heading" class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-24">Trenger oppfølging</h2>
+          <ul class="pkt-grid stat-list" role="list">
+            <li class="pkt-cell pkt-cell--span12 pkt-cell--span4-tablet-up">
+              <div class="stat stat--red p-size-24">
+                <h3 class="stat__label pkt-txt-18-medium mb-size-8">
+                  <pkt-icon name="alert-error" size="medium" aria-hidden="true"></pkt-icon>
+                  Over fristen
+                </h3>
+                <p class="mb-size-8"><span class="pkt-txt-48 pkt-font-medium" data-stat="over">0</span> <span class="pkt-txt-18-light" data-stat-unit="over">saker</span></p>
+                <p class="pkt-txt-16-light mb-size-16">Gebyret blir redusert for hver uke en sak er over fristen.</p>
+                <pkt-button skin="secondary" class="stat__action" data-show="over" full-width-on-mobile>Vis sakene<span class="pkt-sr-only"> over fristen</span></pkt-button>
+              </div>
+            </li>
+            <li class="pkt-cell pkt-cell--span12 pkt-cell--span4-tablet-up">
+              <div class="stat stat--yellow p-size-24">
+                <h3 class="stat__label pkt-txt-18-medium mb-size-8">
+                  <pkt-icon name="clock" size="medium" aria-hidden="true"></pkt-icon>
+                  Frist innen 7 dager
+                </h3>
+                <p class="mb-size-8"><span class="pkt-txt-48 pkt-font-medium" data-stat="uke">0</span> <span class="pkt-txt-18-light" data-stat-unit="uke">saker</span></p>
+                <p class="pkt-txt-16-light mb-size-16">Send vedtaket innen en uke for å holde fristen.</p>
+                <pkt-button skin="secondary" class="stat__action" data-show="uke" full-width-on-mobile>Vis sakene<span class="pkt-sr-only"> med frist innen 7 dager</span></pkt-button>
+              </div>
+            </li>
+            <li class="pkt-cell pkt-cell--span12 pkt-cell--span4-tablet-up">
+              <div class="stat stat--blue p-size-24">
+                <h3 class="stat__label pkt-txt-18-medium mb-size-8">
+                  <pkt-icon name="incoming-mail" size="medium" aria-hidden="true"></pkt-icon>
+                  Nye dokumenter fra søker
+                </h3>
+                <p class="mb-size-8"><span class="pkt-txt-48 pkt-font-medium" data-stat="dokumenter">0</span> <span class="pkt-txt-18-light" data-stat-unit="dokumenter">saker</span></p>
+                <p class="pkt-txt-16-light mb-size-16">Søkeren har sendt det du ba om, og fristen løper igjen.</p>
+                <pkt-button skin="secondary" class="stat__action" data-show="dokumenter" full-width-on-mobile>Vis sakene<span class="pkt-sr-only"> med nye dokumenter</span></pkt-button>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="cases-heading">
+          <h2 id="cases-heading" class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-24" tabindex="-1">Saker tildelt deg</h2>
+
+          <div id="status-success" class="mb-size-24" tabindex="-1" hidden>
+            <pkt-alert skin="success" title="Statusen er endret" closeAlert>
+              <p id="status-success-text"></p>
+            </pkt-alert>
+          </div>
+
+          <form id="filters" class="filters mb-size-16" role="search" aria-label="Filtrer sakene">
+            <pkt-textinput
+              id="filter-search"
+              name="sok"
+              type="search"
+              label="Søk"
+              helptext="Saksnummer, adresse, tiltak eller tiltakshaver."
+              class="filters__search"
+              fullwidth
+            ></pkt-textinput>
+            <pkt-select id="filter-status" name="status" label="Status" class="filters__select" fullwidth>
+              <option value="">Alle statuser</option>
+              {%- for status in statuses %}
+              <option value="{{ status.value }}">{{ status.label }}</option>
+              {%- endfor %}
+            </pkt-select>
+            <pkt-select id="filter-deadline" name="frist" label="Frist" class="filters__select" fullwidth>
+              <option value="">Alle frister</option>
+              <option value="over">Over fristen</option>
+              <option value="uke">Innen 7 dager</option>
+              <option value="maaned">Innen 30 dager</option>
+              <option value="stoppet">Fristen er stoppet</option>
+            </pkt-select>
+            {#- The table header (and its sort buttons) is hidden when the table stacks on small
+                screens, so sorting moves into the filter bar there. #}
+            <div class="filters__sort">
+              <pkt-select id="sort-select" name="sortering" label="Sorter etter" fullwidth>
+                <option value="frist:asc">Frist, kortest først</option>
+                <option value="frist:desc">Frist, lengst først</option>
+                <option value="mottatt:desc">Mottatt, nyeste først</option>
+                <option value="mottatt:asc">Mottatt, eldste først</option>
+              </pkt-select>
+            </div>
+          </form>
+
+          <div id="active-filters" class="active-filters mb-size-16" hidden>
+            <p class="pkt-txt-16-medium">Aktive filtre:</p>
+            <ul id="active-filter-list" class="active-filters__list" role="list"></ul>
+            <pkt-button skin="tertiary" id="clear-filters">Fjern alle filtre</pkt-button>
+          </div>
+
+          <p id="result-count" class="pkt-txt-16-medium mb-size-16" role="status"></p>
+
+          <div id="results">
+            <table id="case-table" class="pkt-table pkt-table--basic pkt-table--responsive case-table" role="table" tabindex="-1">
+              <caption id="case-caption" class="pkt-sr-only">Saker tildelt deg, sortert etter frist, kortest først</caption>
+              <thead class="pkt-table__header">
+                <tr class="pkt-table__row" role="row">
+                  <th class="pkt-table__header-cell" scope="col">Sak</th>
+                  <th class="pkt-table__header-cell" scope="col">Tiltak</th>
+                  <th class="pkt-table__header-cell" scope="col">Tiltakshaver</th>
+                  <th class="pkt-table__header-cell" scope="col">Status</th>
+                  <th class="pkt-table__header-cell" scope="col" data-sort-column="mottatt">
+                    <button type="button" class="pkt-link sort-button" data-sort="mottatt">
+                      Mottatt
+                      <pkt-icon name="sort" size="small" aria-hidden="true"></pkt-icon>
+                    </button>
+                  </th>
+                  <th class="pkt-table__header-cell" scope="col" data-sort-column="frist" aria-sort="ascending">
+                    <button type="button" class="pkt-link sort-button" data-sort="frist">
+                      Frist
+                      <pkt-icon name="arrow-up" size="small" aria-hidden="true"></pkt-icon>
+                    </button>
+                  </th>
+                  <th class="pkt-table__header-cell" scope="col"><span class="pkt-sr-only">Handling</span></th>
+                </tr>
+              </thead>
+              <tbody id="case-rows" class="pkt-table__body"></tbody>
+            </table>
+
+            <pkt-pagination id="pagination" class="mt-size-32" total-pages="1" aria-label="Sider i sakslisten" hidden></pkt-pagination>
+          </div>
+
+          <div id="no-results" class="empty-state pkt-color-bg-background-subtle p-size-24 p-size-32--tablet-up" hidden>
+            <p class="pkt-txt-18-medium mb-size-8" id="no-results-title">Ingen saker passer filtrene</p>
+            <p class="pkt-txt-16-light mb-size-16">Sjekk stavemåten, eller fjern ett eller flere filtre.</p>
+            <pkt-button skin="secondary" id="no-results-clear" full-width-on-mobile>Fjern alle filtre</pkt-button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <pkt-footer-simple></pkt-footer-simple>
+</div>
+
+{#- Detail drawer for one case (punkt-ux-design/choosing-components.md: drawer for detail views in
+    admin tools). Heading and content are filled in by script.js. #}
+<pkt-modal id="case-drawer" variant="drawer" headingtext="Sak">
+  <p class="pkt-txt-16-light mb-size-16" id="drawer-id"></p>
+  <div class="tag-row mb-size-24" id="drawer-tags"></div>
+
+  <dl class="case-facts mb-size-32">
+    <dt class="pkt-txt-16-medium">Tiltak</dt>
+    <dd id="drawer-tiltak"></dd>
+    <dt class="pkt-txt-16-medium">Søknadstype</dt>
+    <dd id="drawer-type"></dd>
+    <dt class="pkt-txt-16-medium">Tiltakshaver</dt>
+    <dd id="drawer-owner"></dd>
+    <dt class="pkt-txt-16-medium">Ansvarlig søker</dt>
+    <dd id="drawer-applicant"></dd>
+    <dt class="pkt-txt-16-medium">Bydel</dt>
+    <dd id="drawer-district"></dd>
+    <dt class="pkt-txt-16-medium">Mottatt</dt>
+    <dd id="drawer-received"></dd>
+    <dt class="pkt-txt-16-medium">Frist</dt>
+    <dd id="drawer-deadline"></dd>
+    <dt class="pkt-txt-16-medium">Siste hendelse</dt>
+    <dd id="drawer-event"></dd>
+  </dl>
+
+  <form id="status-form" novalidate>
+    <pkt-select id="status-select" name="status" label="Endre status" class="mb-size-24" fullwidth>
+      {%- for status in statuses %}
+      <option value="{{ status.value }}">{{ status.label }}</option>
+      {%- endfor %}
+    </pkt-select>
+    <div class="pkt-modal__btn-wrapper">
+      <pkt-button type="submit" full-width-on-mobile>Lagre status</pkt-button>
+      <pkt-button type="button" skin="tertiary" id="status-cancel" full-width-on-mobile>Avbryt</pkt-button>
+    </div>
+  </form>
+</pkt-modal>

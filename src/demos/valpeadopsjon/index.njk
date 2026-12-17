@@ -1,0 +1,243 @@
+---
+title: Valpeadopsjon
+description: Forside for en tjeneste der Oslo-folk kan finne en valp og melde interesse for å adoptere den.
+prompt: Make a website for a puppy adoption service from Oslo kommune
+pattern: Forside
+order: 1
+puppies:
+  - name: Miko
+    breed: Husky-blanding
+    age: 10 uker
+    size: stor
+    kids: true
+    text: Nysgjerrig og leken. Trenger en aktiv familie som liker lange turer i marka.
+    image: miko.jpg
+    alt: Grå og hvit huskyvalp med blå øyne som står i skogen.
+  - name: Bamse
+    breed: Mops
+    age: 12 uker
+    size: liten
+    kids: true
+    text: Rolig og kosete. Trives best der noen er hjemme store deler av dagen.
+    image: bamse.jpg
+    alt: Lysebrun mops med svart snute som ligger på et teppe.
+  - name: Luna
+    breed: Golden retriever
+    age: 14 uker
+    size: stor
+    kids: true
+    text: Glad i folk og andre hunder. Lærer fort og elsker å hente ting.
+    image: luna.jpg
+    alt: Lys golden retriever som smiler med tungen ute.
+  - name: Kaja
+    breed: Corgi
+    age: 4 måneder
+    size: middels
+    kids: true
+    text: Full av energi og veldig sosial. Passer for deg som har lyst til å trene hund.
+    image: kaja.jpg
+    alt: Rødbrun og hvit corgi med rød sele som løper mot kamera.
+  - name: Pelle
+    breed: Border collie-blanding
+    age: 5 måneder
+    size: middels
+    kids: false
+    text: Smart og arbeidsvillig. Trenger mye aktivitet og passer best i et hjem uten små barn.
+    image: pelle.jpg
+    alt: Svart og hvit border collie som løper etter en tennisball.
+  - name: Tilde
+    breed: Beagle-blanding
+    age: 4 måneder
+    size: middels
+    kids: true
+    reserved: true
+    text: Snill og nysgjerrig, med en nese som finner alt.
+    image: tilde.jpg
+    alt: Beagle med lange ører som løper på en sti i gresset.
+sizeLabels:
+  liten: Blir liten
+  middels: Blir middels stor
+  stor: Blir stor
+---
+<div class="pkt-layout">
+  <pkt-header service-name="Valpeadopsjon" service-link="/demos/valpeadopsjon/" position="sticky" scroll-behavior="none">
+    <pkt-link href="#valper">Valpene</pkt-link>
+    <pkt-link href="#slik-adopterer-du">Slik adopterer du</pkt-link>
+    <pkt-link href="#sporsmal">Spørsmål og svar</pkt-link>
+  </pkt-header>
+
+  <main id="main-content">
+    {#- The beige surface has no dark variant, so the hero stays light in dark mode. #}
+    <section class="hero pkt-color-bg-surface-default-light-beige pkt-color-txt-text-body-default" data-mode="light" aria-labelledby="page-title">
+      <div class="pkt-container">
+        <div class="pkt-grid">
+          <div class="pkt-cell pkt-cell--span12 pkt-cell--span7-laptop-up pkt-cell--center-vertical py-size-48 py-size-80--laptop-up">
+            <h1 id="page-title" class="pkt-txt-36 pkt-txt-54--tablet-up mb-size-16">Adopter en valp</h1>
+            <p class="pkt-txt-20-light pkt-txt-24-light--tablet-up mb-size-24">
+              Oslo kommune finner nye hjem til valper som trenger det. Se hvilke valper som venter,
+              og meld interesse for den som passer for deg.
+            </p>
+            <pkt-link href="#valper" iconName="arrow-down" class="pkt-txt-18">Se valpene som trenger et hjem</pkt-link>
+          </div>
+          <div class="pkt-cell pkt-cell--span12 pkt-cell--span5-laptop-up pkt-hide pkt-show-laptop-up">
+            <img class="hero__image" src="images/hero.jpg" alt="" width="960" height="720" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="valper" class="py-size-48 py-size-80--tablet-up" aria-labelledby="valper-heading">
+      <div class="pkt-container">
+        <h2 id="valper-heading" class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-24">Valper som trenger et hjem</h2>
+
+        <div id="interest-success" tabindex="-1" class="mb-size-32" hidden>
+          <pkt-alert skin="success" title="Vi har fått interessen din" closeAlert>
+            <p id="interest-success-text"></p>
+          </pkt-alert>
+        </div>
+
+        <div class="pkt-grid mb-size-40">
+          <div class="pkt-cell pkt-cell--span12 pkt-cell--span8-laptop-up">
+            <pkt-messagebox skin="blue" title="Før du melder interesse">
+              <ul class="before-list">
+                <li>Du må være over 18 år og bo i Oslo.</li>
+                <li>Bor du til leie, må utleieren godta hund.</li>
+                <li>Valpen kan ikke være alene mer enn 4 timer om dagen det første halvåret.</li>
+              </ul>
+            </pkt-messagebox>
+          </div>
+        </div>
+
+        <form id="puppy-filters" class="filters mb-size-24" aria-label="Filtrer valpene">
+          <pkt-checkbox-group id="size-filter" name="size" label="Størrelse som voksen" layout="horizontal">
+            <pkt-checkbox id="size-liten" value="liten" label="Liten"></pkt-checkbox>
+            <pkt-checkbox id="size-middels" value="middels" label="Middels"></pkt-checkbox>
+            <pkt-checkbox id="size-stor" value="stor" label="Stor"></pkt-checkbox>
+          </pkt-checkbox-group>
+          <pkt-checkbox-group id="kids-filter" name="kids" label="Familie">
+            <pkt-checkbox id="kids-yes" value="ja" label="Vis bare valper som passer med barn"></pkt-checkbox>
+          </pkt-checkbox-group>
+        </form>
+
+        <p id="puppy-count" class="pkt-txt-16-medium mb-size-24" role="status">Viser alle {{ puppies.length }} valpene</p>
+
+        <ul id="puppy-list" class="pkt-grid puppy-list" role="list">
+          {%- for puppy in puppies %}
+          <li class="pkt-cell pkt-cell--span12 pkt-cell--span6-tablet-up pkt-cell--span4-laptop-up"
+              data-size="{{ puppy.size }}" data-kids="{{ 'ja' if puppy.kids else 'nei' }}">
+            <pkt-card
+              heading="{{ puppy.name }}"
+              subheading="{{ puppy.breed }}, {{ puppy.age }}"
+              image="{{ { src: 'images/' + puppy.image, alt: puppy.alt } | dump }}"
+              imageAspect="4-3"
+              tags="{{ ([{ text: 'Reservert', skin: 'yellow' }] if puppy.reserved else []).concat([{ text: sizeLabels[puppy.size] }]).concat([{ text: 'Passer med barn', skin: 'green-light' }] if puppy.kids else []) | dump }}"
+            >
+              <p class="mb-size-16">{{ puppy.text }}</p>
+              {%- if puppy.reserved %}
+              <p class="pkt-txt-16-medium">{{ puppy.name }} er reservert og flytter snart til sin nye familie.</p>
+              {%- else %}
+              <pkt-button skin="secondary" class="interest-button" data-puppy="{{ puppy.name }}" full-width-on-mobile>Meld interesse for {{ puppy.name }}</pkt-button>
+              {%- endif %}
+            </pkt-card>
+          </li>
+          {%- endfor %}
+        </ul>
+
+        <div id="puppy-empty" class="puppy-empty pkt-color-bg-background-subtle p-size-24 p-size-32--tablet-up" hidden>
+          <p class="pkt-txt-18-medium mb-size-8">Ingen valper passer filtrene dine</p>
+          <p class="pkt-txt-16-light mb-size-16">Fjern ett eller flere filtre for å se flere valper. Det kommer nye valper hver uke.</p>
+          <pkt-button skin="secondary" id="clear-filters" full-width-on-mobile>Fjern filtrene</pkt-button>
+        </div>
+      </div>
+    </section>
+
+    <section id="slik-adopterer-du" class="pkt-color-bg-background-subtle py-size-48 py-size-80--tablet-up" aria-labelledby="slik-heading">
+      <div class="pkt-container">
+        <h2 id="slik-heading" class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-32">Slik adopterer du</h2>
+        <ol class="pkt-grid steps" role="list">
+          <li class="pkt-cell pkt-cell--span12 pkt-cell--span6-tablet-up pkt-cell--span3-laptop-up">
+            <pkt-icon name="heart" size="large" class="mb-size-16" aria-hidden="true"></pkt-icon>
+            <h3 class="pkt-txt-22-medium mb-size-8">1. Meld interesse</h3>
+            <p class="pkt-txt-16-light">Velg en valp og fortell oss litt om deg. Det tar et par minutter.</p>
+          </li>
+          <li class="pkt-cell pkt-cell--span12 pkt-cell--span6-tablet-up pkt-cell--span3-laptop-up">
+            <pkt-icon name="mobile-phone" size="large" class="mb-size-16" aria-hidden="true"></pkt-icon>
+            <h3 class="pkt-txt-22-medium mb-size-8">2. Vi ringer deg</h3>
+            <p class="pkt-txt-16-light">Innen tre virkedager ringer vi for en prat om deg, hjemmet ditt og valpen.</p>
+          </li>
+          <li class="pkt-cell pkt-cell--span12 pkt-cell--span6-tablet-up pkt-cell--span3-laptop-up">
+            <pkt-icon name="home" size="large" class="mb-size-16" aria-hidden="true"></pkt-icon>
+            <h3 class="pkt-txt-22-medium mb-size-8">3. Møt valpen</h3>
+            <p class="pkt-txt-16-light">Du møter valpen hos fosterfamilien. Etterpå kommer vi på et kort hjemmebesøk.</p>
+          </li>
+          <li class="pkt-cell pkt-cell--span12 pkt-cell--span6-tablet-up pkt-cell--span3-laptop-up">
+            <pkt-icon name="house-heart" size="large" class="mb-size-16" aria-hidden="true"></pkt-icon>
+            <h3 class="pkt-txt-22-medium mb-size-8">4. Hent valpen hjem</h3>
+            <p class="pkt-txt-16-light">Du betaler adopsjonsavgiften på 1 500 kr og får med deg en valpepakke.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="sporsmal" class="py-size-48 py-size-80--tablet-up">
+      <div class="pkt-container">
+        <div class="pkt-grid">
+          <div class="pkt-cell pkt-cell--span12 pkt-cell--span8-laptop-up">
+            <h2 id="sporsmal-heading" class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-24">Spørsmål og svar</h2>
+            <pkt-accordion skin="outlined">
+              <pkt-accordion-item id="faq-pris" title="Hva koster det å adoptere en valp?">
+                <p>Adopsjonsavgiften er 1 500 kr. Den dekker vaksiner, ID-merking og en sjekk hos veterinær. Du betaler når du henter valpen.</p>
+              </pkt-accordion-item>
+              <pkt-accordion-item id="faq-leilighet" title="Kan jeg adoptere hvis jeg bor i leilighet?">
+                <p>Ja, så lenge valpen får nok mosjon og ikke er alene for lenge. Bor du til leie, trenger vi en skriftlig bekreftelse fra utleieren.</p>
+              </pkt-accordion-item>
+              <pkt-accordion-item id="faq-hvorfra" title="Hvor kommer valpene fra?">
+                <p>Noen valper kommer fra eiere som ikke lenger kan ha dem. Andre er funnet i Oslo uten eier. Alle har vært hos veterinær før vi legger dem ut her.</p>
+              </pkt-accordion-item>
+              <pkt-accordion-item id="faq-flere" title="Kan jeg melde interesse for flere valper?">
+                <p>Ja. Når vi ringer deg, kan du fortelle hvilken valp du helst vil ha.</p>
+              </pkt-accordion-item>
+              <pkt-accordion-item id="faq-fungerer-ikke" title="Hva skjer hvis det ikke fungerer?">
+                <p>Ta kontakt med oss så snart du kan. Vi hjelper deg, og valpen kan komme tilbake til oss. Du får ikke igjen adopsjonsavgiften.</p>
+              </pkt-accordion-item>
+            </pkt-accordion>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <pkt-footer
+    columns="{{ [{
+      title: 'Valpeadopsjon',
+      text: 'Oslo kommune finner nye hjem til valper som trenger det.',
+      links: [
+        { href: '#valper', text: 'Valper som trenger et hjem' },
+        { href: '#slik-adopterer-du', text: 'Slik adopterer du' },
+        { href: '#sporsmal', text: 'Spørsmål og svar' }
+      ]
+    }] | dump }}"
+  ></pkt-footer>
+</div>
+
+<pkt-modal id="interest-modal" headingtext="Meld interesse">
+  <form id="interest-form" novalidate>
+    <input type="hidden" name="valp" id="interest-puppy" />
+    <p class="mb-size-24" id="interest-intro">Fortell oss hvem du er, så ringer vi deg innen tre virkedager.</p>
+    <pkt-textinput id="interest-name" name="navn" label="Navn" autocomplete="name" required class="mb-size-24" fullwidth></pkt-textinput>
+    <pkt-textinput id="interest-phone" name="telefon" label="Telefonnummer" type="tel" autocomplete="tel" required class="mb-size-24" fullwidth></pkt-textinput>
+    <pkt-textarea id="interest-about" name="om-deg" label="Om deg og hjemmet ditt" optionalTag
+      helptext="For eksempel hvem du bor med, og om du har hatt hund før." rows="4" class="mb-size-24" fullwidth></pkt-textarea>
+
+    <div id="interest-errors" tabindex="-1" class="mb-size-24" hidden>
+      <pkt-alert skin="error" title="Vi mangler informasjon fra deg" size="small">
+        <ul id="interest-error-list" class="error-list pkt-color-txt-text-body-default" data-mode="light"></ul>
+      </pkt-alert>
+    </div>
+
+    <div class="pkt-modal__btn-wrapper">
+      <pkt-button type="submit" full-width-on-mobile>Send interesse</pkt-button>
+      <pkt-button type="button" skin="tertiary" id="interest-cancel" full-width-on-mobile>Avbryt</pkt-button>
+    </div>
+  </form>
+</pkt-modal>

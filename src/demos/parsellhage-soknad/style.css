@@ -1,0 +1,57 @@
+/* Søk om parsellhage: layout helpers only. Colours, type and spacing come from Punkt. */
+
+/* Punkt's [data-mode="dark"] switches the tokens but paints no background, so the page would
+   show the browser's dark canvas (and axe assumes white behind the light text). Paint the
+   page with the semantic background token, which follows the mode. */
+.pkt-layout {
+  background-color: var(--pkt-color-background-default);
+}
+
+.plain-list {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+/* Buttons side by side, left-aligned, in DOM order. */
+.form-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* full-width-on-mobile makes the inner <button> 100% of the <pkt-button> host below 36rem,
+   but a flex item shrinks to its content. Let the hosts fill the row there, so the buttons
+   stack with the primary on top. */
+@media screen and (max-width: 36rem) {
+  .form-buttons > pkt-button {
+    flex: 1 1 100%;
+  }
+}
+
+/* Field widths that match the expected input (punkt-form-design/structure-and-layout.md). */
+.field-postnummer .pkt-input {
+  max-width: 8rem;
+}
+
+.field-mobil .pkt-input {
+  max-width: 12rem;
+}
+
+/* Summary groups: a thin divider between the steps' answers. */
+.summary-group {
+  border-block-start: 1px solid var(--pkt-color-border-subtle);
+  padding-block-start: 1.5rem;
+}
+
+.summary-list {
+  margin: 0;
+}
+
+.summary-list dd {
+  margin: 0 0 1rem;
+  overflow-wrap: anywhere;
+}
+
+.receipt-steps li + li {
+  margin-block-start: 0.5rem;
+}

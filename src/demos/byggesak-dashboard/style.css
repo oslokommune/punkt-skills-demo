@@ -1,0 +1,209 @@
+/* Mine byggesaker: layout helpers only. Colours, type and spacing come from Punkt tokens. */
+
+/* Punkt CSS gives <body> a text colour but no background, so in dark mode the page showed the
+   browser's dark canvas instead of Punkt's background-default, and axe measured light text on
+   white. Paint the page with the token. (Belongs in the shared layout; reported.) */
+.pkt-layout {
+  background-color: var(--pkt-color-background-default);
+}
+
+.ingress {
+  max-width: 48rem;
+}
+
+/* --- KPI tiles ------------------------------------------------------------------------------ */
+
+.stat-list,
+.active-filters__list {
+  list-style: none;
+  padding: 0;
+  margin-block: 0;
+}
+
+.stat {
+  height: 100%;
+  border: 1px solid var(--pkt-color-border-subtle);
+  /* The accent says what kind of number it is; the heading and icon say it too. */
+  border-inline-start: 0.5rem solid var(--stat-accent);
+  background-color: var(--pkt-color-background-default);
+}
+
+.stat--red {
+  --stat-accent: var(--pkt-color-border-red);
+}
+
+.stat--yellow {
+  --stat-accent: var(--pkt-color-border-yellow);
+}
+
+.stat--blue {
+  --stat-accent: var(--pkt-color-border-blue);
+}
+
+.stat__label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Standalone icons fill with var(--fg-color, dark blue). Follow the text colour instead,
+   so they turn light in dark mode. */
+.stat__label pkt-icon {
+  --fg-color: currentColor;
+  flex: none;
+}
+
+/* --- Filter bar ----------------------------------------------------------------------------- */
+
+.filters {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: end;
+}
+
+/* Tablet: search on its own row, the selects two by two. Laptop: everything on one row. */
+@media (min-width: 48rem) {
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 2rem;
+  }
+
+  .filters__search {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 64rem) {
+  .filters {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .filters__search {
+    grid-column: auto;
+  }
+}
+
+/* The table header, with its sort buttons, is hidden when the table stacks (Punkt's
+   breakpoint is max-width: 48rem). Show the sort select only then. */
+.filters__sort {
+  display: none;
+}
+
+@media (max-width: 48rem) {
+  .filters__sort {
+    display: block;
+  }
+}
+
+.active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.active-filters__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* --- Table ---------------------------------------------------------------------------------- */
+
+.case-table:focus {
+  outline: none;
+}
+
+.case-table:focus-visible {
+  outline: 2px solid var(--pkt-color-border-states-focus);
+  outline-offset: 0.25rem;
+}
+
+.case-cell {
+  text-align: start;
+  font-weight: inherit;
+}
+
+.case-cell__address,
+.case-cell__meta {
+  display: block;
+}
+
+.cell-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: inherit;
+  white-space: nowrap;
+}
+
+.sort-button pkt-icon {
+  --fg-color: currentColor;
+}
+
+.action-cell {
+  text-align: end;
+  white-space: nowrap;
+}
+
+@media (max-width: 48rem) {
+  .action-cell {
+    text-align: start;
+  }
+}
+
+/* --- Empty states and drawer ---------------------------------------------------------------- */
+
+.empty-state {
+  max-width: 48rem;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.case-facts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 1.5rem;
+  margin: 0;
+}
+
+.case-facts dd {
+  margin: 0 0 1rem;
+}
+
+@media (min-width: 36rem) {
+  .case-facts {
+    grid-template-columns: max-content 1fr;
+  }
+
+  .case-facts dd {
+    margin-block-end: 0.75rem;
+  }
+}
+
+/* Keep each tag and date on one line, so a status never breaks in the middle. */
+.pkt-table pkt-tag,
+.nowrap {
+  white-space: nowrap;
+}
+
+/* Punkt bug workaround: the inner button gets width: 100% below 36rem (pkt-btn--full-small),
+   but the <pkt-button> host stays inline-block, so it never grows. Punkt only makes the host
+   a block for full-width, not for full-width-on-mobile. */
+@media screen and (max-width: 36rem) {
+  pkt-button[full-width-on-mobile] {
+    display: block;
+  }
+}

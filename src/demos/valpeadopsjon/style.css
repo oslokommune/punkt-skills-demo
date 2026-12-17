@@ -1,0 +1,39 @@
+/* Valpeadopsjon: layout helpers only. Colours, type and spacing come from Punkt. */
+
+.hero__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 22rem;
+  object-fit: cover;
+}
+
+.puppy-list,
+.steps {
+  list-style: none;
+  padding: 0;
+  margin-block: 0;
+}
+
+.before-list,
+.error-list {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 3rem;
+  row-gap: 1.5rem;
+}
+
+.puppy-empty {
+  max-width: 48rem;
+}
+
+/* Standalone icons fill with var(--fg-color, dark blue). Follow the text colour instead,
+   so they turn light in dark mode. */
+.steps pkt-icon {
+  --fg-color: currentColor;
+}

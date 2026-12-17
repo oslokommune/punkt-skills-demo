@@ -1,0 +1,77 @@
+/* Min side: layout helpers only. Colours, type and spacing come from Punkt. */
+
+/* Punkt CSS doesn't paint the page background. Without this, dark mode shows the browser's
+   dark canvas instead of background-default, and contrast checkers assume white behind text. */
+.pkt-layout {
+  background-color: var(--pkt-color-background-default);
+}
+
+.plain-list,
+.message-list,
+.error-list {
+  list-style: none;
+  padding: 0;
+  margin-block: 0;
+}
+
+.error-list {
+  list-style: disc;
+  padding-inline-start: 1.25rem;
+}
+
+/* Readable line length for running text and the message list. */
+.text-width {
+  max-width: 48rem;
+}
+
+/* Label/value pairs (saksnummer, beløp, KID …): two columns, label first. */
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 1.5rem;
+  row-gap: 0.25rem;
+  margin-block: 0;
+}
+
+/* Long values (the e-mail address on small screens) may break instead of overflowing. */
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Items that in-page links jump to: keep them clear of the sticky header. */
+.focus-target {
+  scroll-margin-top: 7rem;
+}
+
+/* Filter row above the messages: switch and "Merk alle som lest" side by side, wrapping on mobile. */
+.message-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 2rem;
+  row-gap: 1rem;
+}
+
+.message {
+  padding-block: 1.5rem;
+  border-block-end: 1px solid var(--pkt-color-border-subtle);
+}
+
+.message:first-child {
+  border-block-start: 1px solid var(--pkt-color-border-subtle);
+}
+
+/* The subject is a link-styled button. Give it a 48px touch target (Punkt's UU checklist)
+   without changing how it looks. */
+.message__open {
+  min-block-size: 3rem;
+  text-align: start;
+}
+
+.message__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}

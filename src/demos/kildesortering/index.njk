@@ -1,0 +1,302 @@
+---
+title: Kildesortering
+description: Informasjonsside på oslo.kommune.no om hvordan du sorterer husholdningsavfallet ditt i Oslo.
+prompt: Make an information page explaining how residents should sort their household waste in Oslo
+pattern: Informasjonsside
+order: 6
+breadcrumbs:
+  - text: Forsiden
+    href: https://www.oslo.kommune.no/
+  - text: Avfall og gjenvinning
+    href: https://www.oslo.kommune.no/avfall-og-gjenvinning/
+  - text: Slik sorterer du avfallet
+    href: /demos/kildesortering/
+summary:
+  - id: matavfall
+    what: Matavfall
+    where: Grønn pose i avfallsbeholderen
+  - id: plastemballasje
+    what: Plastemballasje
+    where: Lilla pose i avfallsbeholderen
+  - id: restavfall
+    what: Restavfall
+    where: Vanlig handlepose eller avfallspose i avfallsbeholderen
+  - id: papp-og-papir
+    what: Papp, papir og drikkekartong
+    where: Rett i papirbeholderen, uten pose
+  - id: glass-og-metall
+    what: Glass- og metallemballasje
+    where: Returpunkt for glass og metall
+  - id: farlig-avfall
+    what: Farlig avfall og elektronikk
+    where: Gjenvinningsstasjon, miljøstasjon eller butikk. Medisiner leverer du på apoteket
+  - id: tekstiler
+    what: Klær, sko og tekstiler
+    where: Innsamlingsboks for tekstiler
+  - id: store-ting
+    what: Møbler, hageavfall og andre store ting
+    where: Gjenvinningsstasjon
+bags:
+  - id: matavfall
+    heading: Matavfall
+    bag: I grønn pose
+    swatch: green
+    intro: Matavfall er alt som blir til overs etter matlaging og måltider.
+    yes:
+      - skall, skrell, kjerner og skorper
+      - rester og bein av kjøtt, fisk og skalldyr
+      - kaffefilter med grut
+      - tørkepapir med matrester eller fett
+    no: Blomster og potteplanter. Små mengder kan du kaste i restavfallet.
+  - id: plastemballasje
+    heading: Plastemballasje
+    bag: I lilla pose
+    swatch: purple
+    intro: Plasten skal være tom og drypptørr. Skyll den i kaldt vann hvis den er skitten.
+    yes:
+      - plastposer og plastfolie
+      - begre, tuber og flasker fra mat og drikke
+      - flasker fra vaskemidler, sjampo og såpe
+      - snusbokser og blomsterpotter av plast
+    no: Tannbørster, leker og annen plast som ikke er emballasje. Det er restavfall.
+  - id: restavfall
+    heading: Restavfall
+    bag: I vanlig handlepose eller avfallspose
+    swatch: gray
+    intro: Restavfall er det som ikke kan sorteres andre steder. Posen må være solid og ikke større enn en handlepose.
+    yes:
+      - bleier, bind og våtservietter
+      - tannbørster, oppvaskbørster og plastleker
+      - kaffeposer og snacksposer med sølvfarge inni
+      - snus og sigarettsneiper
+      - et knust drikkeglass, pakket inn i tørkepapir
+    no: Batterier, elektronikk og farlig avfall.
+related:
+  - title: "Alle gjenvinnings\u00ADstasjoner"
+    href: https://www.oslo.kommune.no/avfall-og-gjenvinning/alle-gjenvinningsstasjoner/
+    text: Adresser, åpningstider og hva du kan levere hvor.
+  - title: Når hentes avfallet?
+    href: https://www.oslo.kommune.no/avfall-og-gjenvinning/nar-hentes-avfallet/
+    text: Se hvilke dager avfallet blir hentet der du bor.
+  - title: Avfallet ble ikke hentet
+    href: https://www.oslo.kommune.no/avfall-og-gjenvinning/manglende-henting/
+    text: Meld fra hvis beholderen ikke er tømt.
+  - title: Sorteringsguiden (sortere.no)
+    href: https://sortere.no/
+    text: Søk opp en ting og se hvor den skal.
+---
+{#- Punkt's body sets the text colour but no background, so without this the dark page is the
+    browser's own canvas (#121212 in Chrome), not background-default, and axe can't see it. #}
+<div class="pkt-layout pkt-color-bg-background-default">
+  {#- Open information page on oslo.kommune.no: the global header, with menu and search from
+      the shared payload. No service name and no local navigation. position="relative": people
+      read this page top to bottom and don't need the header while reading, it saves 90–105px of
+      height on mobile, anchor links need no scroll padding, and the mega menu still opens below
+      it. "fixed" would cover the demo bar; "sticky" also works here, with the site.css fix. #}
+  <pkt-header type="global" position="relative"></pkt-header>
+
+  <main id="main-content" class="pb-size-64 pb-size-96--tablet-up">
+    <div class="pkt-container">
+      <pkt-breadcrumbs class="pt-size-24 pt-size-32--tablet-up mb-size-40 mb-size-48--tablet-up" breadcrumbs="{{ breadcrumbs | dump }}"></pkt-breadcrumbs>
+
+      {#- Body text keeps a line length of about 80 characters: 550–590px from tablet up, since
+          Oslo Sans Light at 16px is narrow. H1 and ingress get a wider cell (the ingress font is
+          bigger). Everything shares its left edge with the header logo and the footer. Groups
+          that are scanned side by side (the three bags, the link cards) use the whole container. #}
+      <div class="pkt-grid">
+        <div class="pkt-cell pkt-cell--span12 pkt-cell--span10-tablet-big-up pkt-cell--span8-laptop-up">
+          <h1 class="pkt-txt-36 pkt-txt-54--tablet-up mb-size-16 mb-size-24--tablet-up">Slik sorterer du avfallet</h1>
+          <p class="pkt-txt-20-light pkt-txt-24-light--tablet-up mb-size-48 mb-size-64--tablet-up">
+            I Oslo kaster du matavfall, plastemballasje og restavfall i hver sin pose i den samme
+            avfallsbeholderen. Papp og papir har sin egen beholder, mens glass, metall, farlig avfall
+            og store ting skal leveres andre steder.
+          </p>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="pkt-grid">
+          <div class="pkt-cell pkt-cell--span12 pkt-cell--span10-tablet-big-up pkt-cell--span8-laptop-up">
+            <h2 class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-16 mb-size-24--tablet-up">Hva skal hvor?</h2>
+            <table class="pkt-table pkt-table--basic pkt-table--responsive" role="table">
+              <caption class="pkt-sr-only">Hvor de ulike typene avfall skal</caption>
+              <thead>
+                <tr role="row">
+                  <th scope="col">Avfall</th>
+                  <th scope="col">Hvor</th>
+                </tr>
+              </thead>
+              <tbody>
+                {%- for row in summary %}
+                <tr role="row">
+                  <th scope="row"><a class="pkt-link" href="#{{ row.id }}">{{ row.what }}</a></th>
+                  <td data-label="Hvor">{{ row.where }}</td>
+                </tr>
+                {%- endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="pkt-grid mb-size-32 mb-size-40--tablet-up">
+          <div class="pkt-cell pkt-cell--span12 pkt-cell--span10-tablet-up pkt-cell--span7-tablet-big-up pkt-cell--span6-laptop-up">
+            <h2 class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-16 mb-size-24--tablet-up">Matavfall, plast og restavfall</h2>
+            <p>
+              De tre posene legger du i den samme avfallsbeholderen der du bor. På sorteringsanlegget
+              blir posene skilt fra hverandre etter farge. Derfor er det viktig at du bare bruker de grønne
+              og lilla posene til matavfall og plast.
+            </p>
+          </div>
+        </div>
+
+        <ul class="pkt-grid pkt-grid--rowgap-size-48 bags mb-size-48" role="list">
+          {%- for bag in bags %}
+          <li id="{{ bag.id }}" class="pkt-cell pkt-cell--span12 pkt-cell--span10-tablet-up pkt-cell--span4-tablet-big-up">
+            {#- Decorative: the bag colour is also in the text below. #}
+            <div class="bag-swatch bag-swatch--{{ bag.swatch }} mb-size-16" aria-hidden="true">
+              <pkt-icon name="shopping-bag" size="inherit"></pkt-icon>
+            </div>
+            <h3 class="pkt-txt-22 pkt-txt-30--tablet-up">{{ bag.heading }}</h3>
+            <p class="pkt-txt-18 mb-size-16">{{ bag.bag }}</p>
+            <p class="mb-size-16">{{ bag.intro }}</p>
+            <p class="pkt-txt-16-medium">Dette kan du kaste:</p>
+            <ul class="text-list mb-size-16">
+              {%- for item in bag.yes %}
+              <li>{{ item }}</li>
+              {%- endfor %}
+            </ul>
+            <p><span class="pkt-txt-16-medium">Ikke kast:</span> {{ bag.no }}</p>
+          </li>
+          {%- endfor %}
+        </ul>
+
+        <div class="pkt-grid">
+          <div class="pkt-cell pkt-cell--span12 pkt-cell--span10-tablet-up pkt-cell--span7-tablet-big-up pkt-cell--span6-laptop-up">
+            <pkt-messagebox skin="blue" title="Slik blir posene sortert riktig">
+              <ul class="text-list">
+                <li>Du får grønne og lilla poser gratis i de fleste dagligvarebutikker.</li>
+                <li>Knyt dobbel knute på alle posene, også restavfallet.</li>
+                <li>Bruk aldri de grønne eller lilla posene til restavfall. Da kan det bli feil i sorteringen for alle.</li>
+              </ul>
+            </pkt-messagebox>
+          </div>
+        </div>
+      </section>
+
+      <div class="pkt-grid">
+        <div class="pkt-cell pkt-cell--span12 pkt-cell--span10-tablet-up pkt-cell--span7-tablet-big-up pkt-cell--span6-laptop-up">
+          <section id="papp-og-papir" class="section">
+            <h2 class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-16 mb-size-24--tablet-up">Papp, papir og drikkekartong</h2>
+            <p class="mb-size-16">
+              Alle boliger i Oslo har en egen beholder til papp og papir. Legg det rett i beholderen,
+              uten pose. Brett pappen, så blir ikke beholderen så fort full.
+            </p>
+            <p class="pkt-txt-16-medium">Dette kan du kaste:</p>
+            <ul class="text-list">
+              <li>aviser, blader og reklame</li>
+              <li>pappesker og papirposer</li>
+              <li>konvolutter, også de med vindu</li>
+              <li>melke- og juicekartonger. Korken kan sitte på</li>
+            </ul>
+          </section>
+
+          <section id="glass-og-metall" class="section">
+            <h2 class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-16 mb-size-24--tablet-up">Glass- og metallemballasje</h2>
+            <p class="mb-size-16">
+              Glass og metall blir ikke hentet hjemme hos deg. Du leverer det på et returpunkt for glass
+              og metall. Det er rundt 1000 returpunkter i Oslo, og de fleste har mindre enn 300 meter å gå til det nærmeste.
+            </p>
+            <p class="pkt-txt-16-medium">Dette kan du levere:</p>
+            <ul class="text-list mb-size-16">
+              <li>glasskrukker og flasker uten pant</li>
+              <li>hermetikkbokser og metalltuber</li>
+              <li>aluminiumsfolie og aluminiumsformer</li>
+              <li>telysholdere av aluminium, uten stearin og veke</li>
+            </ul>
+            <p class="mb-size-24">
+              <span class="pkt-txt-16-medium">Ikke lever:</span> drikkeglass, kjeler og stekepanner.
+              Det leverer du på en gjenvinningsstasjon. Flasker og bokser med pant leverer du i butikken.
+            </p>
+            <pkt-link href="https://sortere.no/kart/kommune/Oslo" iconName="arrow-link" iconPosition="right">Finn nærmeste returpunkt (sortere.no)</pkt-link>
+          </section>
+
+          <section id="farlig-avfall" class="section">
+            <h2 class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-16 mb-size-24--tablet-up">Farlig avfall og elektronikk</h2>
+            <p class="mb-size-16">
+              Farlig avfall kan skade mennesker, dyr og natur. Det skal aldri i avfallsbeholderen hjemme.
+              Det samme gjelder elektronikk, som mobiltelefoner, kabler, støvsugere og kjøleskap.
+            </p>
+            <p class="pkt-txt-16-medium">Farlig avfall er for eksempel:</p>
+            <ul class="text-list mb-size-32">
+              <li>batterier og lyspærer</li>
+              <li>maling, lim, lakk og kjemikalier</li>
+              <li>spraybokser og gassbeholdere</li>
+            </ul>
+            <h3 class="pkt-txt-22 pkt-txt-30--tablet-up mb-size-16">Her kan du levere det</h3>
+            <ul class="text-list mb-size-16">
+              <li>på en gjenvinningsstasjon</li>
+              <li>på en miljøstasjon, som du låser opp med appen Oslonøkkelen. Miljøstasjonene tar ikke imot alt</li>
+              <li>i en butikk som selger det samme, for eksempel batterier, lyspærer eller elektronikk</li>
+            </ul>
+            <p class="mb-size-24">Medisiner leverer du på et apotek.</p>
+            <pkt-messagebox skin="red" title="Batterier kan starte brann">
+              <p>
+                Batterier i restavfallet er den vanligste årsaken til brann i avfallsanlegg i Norge.
+                Sett teip på polene før du leverer dem.
+              </p>
+            </pkt-messagebox>
+          </section>
+
+          <section id="tekstiler" class="section">
+            <h2 class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-16 mb-size-24--tablet-up">Klær, sko og tekstiler</h2>
+            <p class="mb-size-16">
+              Klær og sko som kan brukes igjen, kan du levere i alle innsamlingsbokser for tekstiler.
+              Ødelagte klær og tekstiler kan du levere i tekstilboksene ved returpunktene for glass og metall.
+              Alt må være rent og tørt, i en pose med dobbel knute.
+            </p>
+            <p>
+              <span class="pkt-txt-16-medium">Restavfall:</span> undertøy, ødelagte sko og vesker,
+              og klær som er våte, mugne eller har maling på seg.
+            </p>
+          </section>
+
+          <section id="store-ting" class="section">
+            <h2 class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-16 mb-size-24--tablet-up">Møbler, hageavfall og andre store ting</h2>
+            <p class="mb-size-16">
+              Det som ikke får plass i posene, leverer du på en gjenvinningsstasjon. Det gjelder for eksempel
+              møbler, sykler, ski, planker, isopor og bildekk. Hageavfall som gress, løv og greiner kan du også
+              levere der.
+            </p>
+            <p class="mb-size-16">
+              Oslo har fem store gjenvinningsstasjoner der du kan kjøre inn med bil. Har du ikke bil, kan du
+              bruke en av de små eller mobile stasjonene.
+            </p>
+            <p class="mb-size-16">
+              Ta med GjenbruksID-en din. Med den kan du levere opptil 20 ganger i året uten å betale ekstra.
+              Du finner koden i appen Oslonøkkelen.
+            </p>
+            <p>
+              Er tingen fortsatt i god stand? Gi den bort, selg den, eller lever den til ombruk på en
+              gjenvinningsstasjon.
+            </p>
+          </section>
+        </div>
+      </div>
+
+      <section>
+        <h2 class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-24">Mer om avfall og gjenvinning</h2>
+        <ul class="pkt-grid related" role="list">
+          {%- for link in related %}
+          <li class="pkt-cell pkt-cell--span12 pkt-cell--span6-tablet-up">
+            <pkt-linkcard title="{{ link.title }}" href="{{ link.href }}" skin="gray" iconName="arrow-link">{{ link.text }}</pkt-linkcard>
+          </li>
+          {%- endfor %}
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <pkt-footer></pkt-footer>
+</div>

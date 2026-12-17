@@ -1,0 +1,13 @@
+{
+  "enabledPlugins": {
+    "punkt-designsystem@dig": true
+  },
+  "extraKnownMarketplaces": {
+    "dig": {
+      "source": {
+        "source": "github",
+        "repo": "oslokommune/claude-marketplace"
+      }
+    }
+  }
+}
