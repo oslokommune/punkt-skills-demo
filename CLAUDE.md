@@ -101,6 +101,8 @@ Shared workarounds live in `src/assets/site.css`, so demos don't need their own 
 
 - **`pkt-grid--gap-size-N` sets the column gap too.** 11 gaps of 32px are 352px, more than a phone has. For vertical spacing in forms use `pkt-grid--rowgap-size-*`.
 - **The single-date `pkt-datepicker` is a native `<input type="date">`.** Its format follows the browser's language, so don't promise "dd.mm.åååå" in help text. A half-typed date gives an empty value with `validity.badInput`. Setting `value` from code fires `change` and `value-change` (option groups fire nothing), so guard listeners that reload data.
+- **Closing a `closeAlert` alert drops focus to `<body>`.** The alert removes itself, but its wrapper's margin stays. Listen for `close` on a wrapper, hide the wrapper, and move focus to the next heading (with `tabindex="-1"`).
+- **An "all" radio needs a real value.** A radio group's `value=""` means nothing is checked, so a "Alle" option with `value=""` never shows as selected. Give it a value such as `alle` and treat that as no filter.
 - **A freshly rendered radio group can steal focus back.** It moves its radios into its fieldset after the first render, so focus set right away is lost. Wait for `updateComplete`, or retry.
 
 - **Text weights.** Sizes 48 and 70 have no `-light`, `-medium` or `-bold` class; `pkt-txt-48-medium` silently does nothing. Use `pkt-txt-48 pkt-font-medium`.

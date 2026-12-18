@@ -1,0 +1,39 @@
+/* Salting og grusing: layout helpers only. Colours, type and spacing come from Punkt. */
+
+/* About 80 characters per line for body text in wide cells (see CLAUDE.md, line length). */
+.text-measure {
+  max-inline-size: 38rem;
+}
+
+/* Search and filters: one column on phones, query and district side by side from tablet. */
+.road-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem 2rem;
+  align-items: end;
+  max-inline-size: 60rem;
+}
+
+@media (min-width: 48rem) {
+  .road-search {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  .road-search__treatment {
+    grid-column: 1 / -1;
+  }
+}
+
+.road-results .pkt-tag {
+  white-space: nowrap;
+}
+
+.road-empty {
+  max-inline-size: 48rem;
+}
+
+.link-list {
+  list-style: none;
+  padding: 0;
+  margin-block: 0;
+}

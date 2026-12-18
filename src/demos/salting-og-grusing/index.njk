@@ -1,0 +1,219 @@
+---
+title: Salting og grusing
+description: Oversikt der Oslo-folk kan søke opp veien sin og se om den blir saltet eller grust om vinteren, og hvem som har ansvaret.
+prompt: Oversikt over hvor de salter og gruser veiene i Oslo
+pattern: Oversikt
+order: 7
+breadcrumbs:
+  - text: Forsiden
+    href: https://www.oslo.kommune.no/
+  - text: Gate, transport og parkering
+    href: https://www.oslo.kommune.no/gate-transport-og-parkering/
+  - text: Brøyting og strøing
+    href: https://www.oslo.kommune.no/gate-transport-og-parkering/veiarbeid-og-vedlikehold/broyting-og-stroing/
+  - text: Salting og grusing
+    href: /demos/salting-og-grusing/
+bydeler: [Alna, Bjerke, Frogner, Gamle Oslo, Grorud, Grünerløkka, Nordre Aker, Nordstrand, Sagene, Sentrum, St. Hanshaugen, Stovner, Søndre Nordstrand, Ullern, Vestre Aker, Østensjø]
+---
+<div class="pkt-layout">
+  <pkt-header type="global" position="relative"></pkt-header>
+
+  <main id="main-content" class="pb-size-64 pb-size-96--tablet-up">
+    <div class="pkt-container">
+      <pkt-breadcrumbs class="pt-size-24 pt-size-32--tablet-up mb-size-40 mb-size-48--tablet-up" breadcrumbs="{{ breadcrumbs | dump }}"></pkt-breadcrumbs>
+
+      <div class="pkt-grid">
+        <div class="pkt-cell pkt-cell--span12 pkt-cell--span10-tablet-big-up pkt-cell--span8-laptop-up">
+          <h1 class="pkt-txt-36 pkt-txt-54--tablet-up mb-size-16 mb-size-24--tablet-up">Hvor salter og gruser vi veiene?</h1>
+          <p class="pkt-txt-20-light pkt-txt-24-light--tablet-up mb-size-40">
+            Vi salter hovedveiene og gruser boligveier, fortau og gang- og sykkelveier.
+            Søk opp veien din for å se hvordan den blir strødd om vinteren.
+          </p>
+
+          <div id="weather-alert" class="mb-size-48 mb-size-64--tablet-up">
+            <pkt-alert skin="warning" title="Glatte veier i natt" date="18.12.2026" closeAlert>
+              <p>Det er meldt underkjølt regn fra kl. 22:00. Vi salter hovedveiene og gruser fortau og gang- og sykkelveier i hele byen. Gå forsiktig, og bruk gjerne brodder.</p>
+            </pkt-alert>
+          </div>
+        </div>
+      </div>
+
+      {#- The main task first: look up a road. -#}
+      <section id="finn-veien" class="mb-size-64 mb-size-96--tablet-up" aria-labelledby="finn-heading">
+        <h2 id="finn-heading" class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-16" tabindex="-1">Finn veien din</h2>
+        <div class="pkt-grid">
+          <p class="pkt-cell pkt-cell--span12 pkt-cell--span10-tablet-big-up pkt-cell--span7-laptop-up pkt-txt-16-light mb-size-24">
+            Listen er et utvalg av veiene vi brøyter og strør. Alle veiene ser du i
+            <a class="pkt-link" href="https://experience.arcgis.com/experience/a03a93e7194e4afba948302bf97f19e9">kartet over brøyting og strøing (arcgis.com)</a>.
+          </p>
+        </div>
+
+        <form id="road-search" class="road-search mb-size-32" role="search" aria-label="Finn veien din">
+          <pkt-textinput id="road-query" name="vei" label="Vei eller gate" type="search"
+            helptext="For eksempel Kirkeveien eller Ring 3." autocomplete="off" fullwidth class="road-search__query"></pkt-textinput>
+          <pkt-select id="road-district" name="bydel" label="Bydel" fullwidth class="road-search__district">
+            <option value="">Alle bydeler</option>
+            {%- for bydel in bydeler %}
+            <option value="{{ bydel }}">{{ bydel }}</option>
+            {%- endfor %}
+          </pkt-select>
+          <pkt-radio-group id="road-treatment" name="strøing" label="Hvordan strøs kjørebanen?" layout="horizontal" value="alle" class="road-search__treatment">
+            <pkt-radiobutton id="treatment-all" value="alle" label="Alle veier"></pkt-radiobutton>
+            <pkt-radiobutton id="treatment-salt" value="salt" label="Salt"></pkt-radiobutton>
+            <pkt-radiobutton id="treatment-grus" value="grus" label="Grus"></pkt-radiobutton>
+          </pkt-radio-group>
+        </form>
+
+        <p id="road-count" class="pkt-txt-16-medium mb-size-16" role="status" tabindex="-1"></p>
+
+        <div id="road-results" class="road-results">
+          <table class="pkt-table pkt-table--basic pkt-table--responsive" role="table">
+            <caption class="pkt-sr-only">Veier og hvordan vi strør dem</caption>
+            <thead>
+              <tr role="row">
+                <th scope="col">Vei</th>
+                <th scope="col">Bydel</th>
+                <th scope="col">Veitype</th>
+                <th scope="col">Kjørebanen</th>
+                <th scope="col">Fortau og gangvei</th>
+              </tr>
+            </thead>
+            <tbody id="road-rows"></tbody>
+          </table>
+          <pkt-pagination id="road-pages" class="mt-size-24" total-pages="1" current-page="1" aria-label="Sider i veilisten"></pkt-pagination>
+        </div>
+
+        <div id="road-empty" class="road-empty pkt-color-bg-background-subtle p-size-24 p-size-32--tablet-up" hidden>
+          <p class="pkt-txt-18-medium mb-size-8" id="road-empty-title">Ingen treff</p>
+          <p class="pkt-txt-16-light mb-size-16">
+            Sjekk stavemåten, eller fjern filtrene. Finner du fortsatt ikke veien, kan den være privat.
+            Private veier må eierne brøyte og strø selv.
+          </p>
+          <pkt-button skin="secondary" id="road-reset" full-width-on-mobile>Fjern søk og filtre</pkt-button>
+        </div>
+      </section>
+
+      <section class="mb-size-64 mb-size-96--tablet-up" aria-labelledby="slik-heading">
+        <div class="pkt-grid">
+          <div class="pkt-cell pkt-cell--span12 pkt-cell--span10-laptop-up">
+            <h2 id="slik-heading" class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-16">Slik strør vi de ulike veiene</h2>
+            <p class="pkt-txt-16-light mb-size-24 text-measure">
+              Hvor fort vi brøyter, og om vi bruker salt eller grus, kommer an på hvor mye trafikk det er på veien.
+              Vi strør etter at vi har brøytet.
+            </p>
+            <table class="pkt-table pkt-table--basic pkt-table--responsive mb-size-24" role="table">
+              <caption class="pkt-sr-only">Salt, grus og brøyting per veitype</caption>
+              <thead>
+                <tr role="row">
+                  <th scope="col">Veitype</th>
+                  <th scope="col">Kjørebanen</th>
+                  <th scope="col">Fortau og gangvei</th>
+                  <th scope="col">Vi begynner å brøyte</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr role="row">
+                  <th scope="row">Prioriterte hovedveier (130 km)</th>
+                  <td data-label="Kjørebanen">Salt</td>
+                  <td data-label="Fortau og gangvei">Salt</td>
+                  <td data-label="Vi begynner å brøyte">Innen 1 time etter at det begynner å snø</td>
+                </tr>
+                <tr role="row">
+                  <th scope="row">Andre hovedveier</th>
+                  <td data-label="Kjørebanen">Salt, også i sykkelfeltet</td>
+                  <td data-label="Fortau og gangvei">Grus</td>
+                  <td data-label="Vi begynner å brøyte">Når det har kommet 2 cm snø</td>
+                </tr>
+                <tr role="row">
+                  <th scope="row">Boligveier</th>
+                  <td data-label="Kjørebanen">Grus, salt i noen bratte bakker</td>
+                  <td data-label="Fortau og gangvei">Grus</td>
+                  <td data-label="Vi begynner å brøyte">Når det har kommet 3 cm snø</td>
+                </tr>
+                <tr role="row">
+                  <th scope="row">Gang- og sykkelveier</th>
+                  <td data-label="Kjørebanen"><span aria-hidden="true">–</span><span class="pkt-sr-only">Ingen kjørebane</span></td>
+                  <td data-label="Fortau og gangvei">Grus</td>
+                  <td data-label="Vi begynner å brøyte">Når det har kommet 3 cm snø</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="pkt-txt-16-light text-measure">
+              På de prioriterte hovedveiene holder vi veien bar hele vinteren, uten snø og is. Innenfor Ring 1 må
+              gårdeierne rydde og strø fortauet selv. E6, E18, Ring 1, Ring 3 og Trondheimsveien nord for
+              Mailundveien er riksveier, og der er det Statens vegvesen som brøyter og strør.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-size-64 mb-size-96--tablet-up" aria-labelledby="sporsmal-heading">
+        <div class="pkt-grid">
+          <div class="pkt-cell pkt-cell--span12 pkt-cell--span10-tablet-big-up pkt-cell--span8-laptop-up">
+            <h2 id="sporsmal-heading" class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-24">Spørsmål og svar</h2>
+            <pkt-accordion skin="outlined">
+              <pkt-accordion-item id="faq-ikke-salt" title="Hvorfor salter dere ikke alle veier?">
+                <p>Salt virker bare der det er mye trafikk. Bilene og folk som går, knuser og fordeler saltet. Der det er lite trafikk, blir saltet bare til saltvann som ikke smelter isen. Derfor gruser vi boligveier, fortau og gang- og sykkelveier. I parker og langs elvene bruker vi aldri salt.</p>
+              </pkt-accordion-item>
+              <pkt-accordion-item id="faq-fortau" title="Hvorfor er fortauet glatt når veien er saltet?">
+                <p>På de fleste hovedveier salter vi kjørebanen og gruser fortauet. I boligveier brøyter vi fortauene med mindre maskiner, og da kan det ta lengre tid før fortauet er ryddet enn kjørebanen.</p>
+              </pkt-accordion-item>
+              <pkt-accordion-item id="faq-torr-vei" title="Hvorfor salter dere når veien er tørr?">
+                <p>Vi salter også før det blir glatt, når værmeldingen varsler is, i lange perioder med kulde og når luftkvaliteten er dårlig. Saltet hindrer at isen fester seg, og binder veistøvet.</p>
+              </pkt-accordion-item>
+              <pkt-accordion-item id="faq-sentrum" title="Hvem strør fortauet i sentrum?">
+                <p>Innenfor Ring 1 er det gårdeierne som må rydde snø og is og strø fortauet utenfor eiendommen sin, så fort som mulig etter at det har snødd. Les mer om <a class="pkt-link" href="https://www.oslo.kommune.no/gate-transport-og-parkering/miljogebyr/">gårdeiernes plikter om vinteren</a>.</p>
+              </pkt-accordion-item>
+              <pkt-accordion-item id="faq-riksvei" title="Hvem strør E6, E18 og Ring 3?">
+                <p>Statens vegvesen har ansvaret for riksveiene i Oslo: E6, E18, Ring 1, Ring 3 og Trondheimsveien nord for Mailundveien. Er det glatt der, må du kontakte Statens vegvesen.</p>
+              </pkt-accordion-item>
+            </pkt-accordion>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-size-64 mb-size-96--tablet-up" aria-labelledby="glatt-heading">
+        <div class="pkt-grid">
+          <div class="pkt-cell pkt-cell--span12 pkt-cell--span10-tablet-big-up pkt-cell--span8-laptop-up">
+            <h2 id="glatt-heading" class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-16">Er det glatt der du er?</h2>
+            <p class="pkt-txt-16-light mb-size-24 text-measure">
+              Gi oss beskjed hvis en vei, et fortau eller en gangvei ikke er brøytet eller strødd. Meldingene hjelper
+              oss å bestemme hvor vi skal strø først, men vi kan ikke love å komme med en gang.
+            </p>
+            <pkt-linkcard skin="blue" title="Meld fra om glatt vei eller fortau (bymelding.no)" href="https://www.bymelding.no/" iconName="arrow-link">
+              <span>Ta gjerne med et bilde og stedet på kartet.</span>
+            </pkt-linkcard>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="mer-heading">
+        <h2 id="mer-heading" class="pkt-txt-26 pkt-txt-36--tablet-up mb-size-24">Mer om brøyting og strøing</h2>
+        <ul class="pkt-grid link-list" role="list">
+          <li class="pkt-cell pkt-cell--span12 pkt-cell--span6-tablet-up">
+            <pkt-linkcard skin="gray" title="Brøyting og strøing i Oslo" href="https://www.oslo.kommune.no/gate-transport-og-parkering/veiarbeid-og-vedlikehold/broyting-og-stroing/" iconName="arrow-link">
+              <span>Når vi brøyter, kjører bort snø og når du må flytte bilen.</span>
+            </pkt-linkcard>
+          </li>
+          <li class="pkt-cell pkt-cell--span12 pkt-cell--span6-tablet-up">
+            <pkt-linkcard skin="gray" title="Kart over brøyting og strøing (arcgis.com)" href="https://experience.arcgis.com/experience/a03a93e7194e4afba948302bf97f19e9" iconName="arrow-link">
+              <span>Alle veiene vi har ansvaret for, og hvem som brøyter hvor.</span>
+            </pkt-linkcard>
+          </li>
+          <li class="pkt-cell pkt-cell--span12 pkt-cell--span6-tablet-up">
+            <pkt-linkcard skin="gray" title="Gårdeiernes plikter om vinteren" href="https://www.oslo.kommune.no/gate-transport-og-parkering/miljogebyr/" iconName="arrow-link">
+              <span>Snø og is på fortauet innenfor Ring 1.</span>
+            </pkt-linkcard>
+          </li>
+          <li class="pkt-cell pkt-cell--span12 pkt-cell--span6-tablet-up">
+            <pkt-linkcard skin="gray" title="Veiarbeid og vedlikehold" href="https://www.oslo.kommune.no/gate-transport-og-parkering/veiarbeid-og-vedlikehold/" iconName="arrow-link">
+              <span>Veiarbeid, oppgradering og vedlikehold hele året.</span>
+            </pkt-linkcard>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <pkt-footer></pkt-footer>
+</div>
